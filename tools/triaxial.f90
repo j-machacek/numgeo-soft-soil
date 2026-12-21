@@ -18,7 +18,7 @@
 !
 !=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~
 program triaxial
-  use point_driver_
+  use point_driver_, only: point, rk
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
   implicit none
   type(point) :: pt,trial

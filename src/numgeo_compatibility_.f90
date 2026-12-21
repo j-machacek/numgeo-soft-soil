@@ -50,7 +50,6 @@ contains
   !>* 24.10.2024, J. Machacek - Initial version
   !
   subroutine cartesian_to_principal_stress(ntens, stress, xN1, xN2, xN3, S1, S2, S3)
-    use precision_, only: rk, ik
     implicit none
     integer, intent(in) :: ntens
     real(rk), intent(in), dimension(ntens) :: stress
@@ -211,7 +210,6 @@ contains
   !>* 24.10.2024, J. Machacek - Initial version
   !
   subroutine principal_to_cartesian_stress(s1, s2, s3, xN1, xN2, xN3, ntens, stress)
-    use precision_, only: rk, ik
     implicit none
     real(rk), intent(in) :: s1
     real(rk), intent(in) :: s2
@@ -273,7 +271,6 @@ contains
     !>* 20.12.2026, J. Machacek - Stop before dividing by a zero pivot when info is present
     !
     subroutine simple_linear_solver(A, b, x, N, info)
-      use precision_, only: rk, ik
       implicit none
 
       integer(ik)              , intent(in)    :: N  !! size of the linear system.
