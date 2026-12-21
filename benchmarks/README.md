@@ -33,9 +33,11 @@ Stress is in kPa, nodal positions and displacements in m, strain dimensionless. 
 
 ## Tutorial 25
 
-The embankment replay, section and numgeo curve use the same 83 saved states. The second lift follows the settled first lift through `*Model change, add, position=deformed`. The three input files, reference printouts and time history are in `docs/benchmarks/tutorial25.zip`.
+The ground uses U10P10-STAB tetrahedra with quadratic pore pressure and displacement. The ten drains constrain 130 pressure nodes. A Brooks–Corey retention curve with an air-entry pressure of 1,000 kPa keeps the model on the saturated branch. This value is a numerical setting for the benchmark.
 
-The last of the 70 PLAXIS 3D records in `ref3d.csv` sets the common end time of 7.30315039766138 days. The two lifts and the pause take three days. The final numgeo step therefore runs for (7.30315039766138 − 3) × 86,400 = 371,792.194358 seconds. The pressure threshold remains a diagnostic. Ending numgeo at its first crossing of 1 kPa would shorten the hold.
+The embankment replay, section and numgeo curve use the same 692-state calculation. The second lift follows the settled first lift through `*Model change, add, position=deformed`. The three input files, reference printouts and time history are in `docs/benchmarks/tutorial25.zip`.
+
+The last of the 70 PLAXIS 3D records in `ref3d.csv` sets the common end time of 7.30315039766138 days. The two lifts and the pause take three days. The final numgeo step therefore runs for (7.30315039766138 − 3) × 86,400 = 371,792.194358 seconds. The last step runs to this time irrespective of pressure. The first three days use 432 s increments. The final hold starts with 1,728 s and allows up to 4,320 s per increment.
 
 The day 1, 2, 3 and final comparisons use recorded states from both solvers. Percentages use the PLAXIS reading as the denominator. The viewer marks interpolated PLAXIS settlements with ≈ and leaves times before the first reading unreported.
 
@@ -45,7 +47,7 @@ python benchmarks/tutorial25.py runs/tutorial25 --numgeo /path/to/numgeo
 python benchmarks/tutorial25.py runs/tutorial25 --viewer runs/viewer
 ```
 
-The first command after installation solves in a new directory. Omit `--numgeo` to check an existing calculation named `run`. The script checks the activated elements, second lift thickness, three monitoring points and maximum excess pressure across all 1,166 pressure nodes in the ground. It verifies that the final time matches the PLAXIS record within 10⁻⁸ day. The optional viewer export writes `tutorial25.js` and 83 images in a `tutorial25` subdirectory. To regenerate the site assets, use `--viewer docs/benchmarks`.
+The first command after installation solves in a new directory. Omit `--numgeo` to check an existing calculation named `run`. The script checks the activated elements, second lift thickness, three monitoring points and maximum excess pressure across all 7,240 pressure nodes in the ground. It verifies that the final time matches the PLAXIS record within 10⁻⁸ day. The optional viewer export writes `tutorial25.js` and 83 selected images in a `tutorial25` subdirectory. To regenerate the site assets, use `--viewer docs/benchmarks`.
 
 ## Provenance
 

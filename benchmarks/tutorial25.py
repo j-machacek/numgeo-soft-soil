@@ -44,14 +44,12 @@ def section(mesh, excess, indices, destination):
     faces = faces[(abs(xyz[faces, 1]) < 1e-7).all(axis=1) & (xyz[faces, 0].min(axis=1) < 29)]
     z = xyz[faces[:, :3], 2].mean(axis=1)
     ground = faces[z < 0]
-    # Pressure is linear in the corner values. Geometry uses all six displaced nodes.
-    corners = excess[ground[:, :3]]
-    pressure = np.zeros(len(xyz))
-    pressure[ground] = np.c_[corners, (corners + np.roll(corners, -1, axis=1))/2]
+    # All six nodes on a quadratic face carry independent pressure degrees of freedom.
+    pressure = excess
     tri = ground[:, [[0,3,5], [1,4,3], [2,5,4], [3,4,5]]].reshape(-1, 3)
     cm = LinearSegmentedColormap.from_list('pressure', [
         '#162d55', '#165789', '#178f9e', '#55bea8', '#c4de89', '#fce560'])
-    norm = Normalize(0, 28, clip=True)
+    norm = Normalize(0, 36, clip=True)
     fig, ax = plt.subplots(figsize=(12, 7.6), dpi=110)
     fig.patch.set_facecolor('#faf9f6')
     ax.set_facecolor('#faf9f6')
@@ -90,7 +88,7 @@ def section(mesh, excess, indices, destination):
     ax.set_xlabel('Distance from centreline (m)', color='#303448', fontsize=13, labelpad=6)
     cax = fig.add_axes([.375, .077, .57, .025])
     cb = fig.colorbar(ScalarMappable(norm=norm, cmap=cm), cax=cax,
-                      orientation='horizontal', ticks=range(0, 29, 4))
+                      orientation='horizontal', ticks=range(0, 37, 6))
     cb.outline.set_visible(False)
     cb.ax.tick_params(length=0, pad=5, labelsize=12, colors='#464960')
     fig.text(.056, .079, 'Excess pore pressure (kPa)', color='#303448', fontsize=13, weight='bold')
@@ -104,11 +102,16 @@ def extract(folder, viewer=None):
     check('*termination' not in deck, 'the final hold must run to the PLAXIS end time')
     with zipfile.ZipFile(PUBLIC/'data.zip') as archive:
         plaxis = plaxis_road(archive.open('ref3d.csv'))
+    mesh_text = (folder/'t25_road_embankment-mesh.inp').read_text().lower().replace(' ', '')
+    check('*element,type=u10p10-stab' in mesh_text, 'quadratic pore pressure in the ground')
     frames = ET.parse(folder/'run-all-results.pvd').findall('.//DataSet')
     arrays = [np.loadtxt(next((folder/'run-print-out').glob(name+'_node_*.dat')), skiprows=1)
               for name in ('CENTRE', 'TOE', 'PROBE')]
     check(all(len(a) == len(frames) for a in arrays), 'output frequency must be one')
     rows = []
+    # Keep the web replay small. Retain every construction milestone and the first
+    # state of the second lift. The CSV and the verification use every increment.
+    selected = sorted(set(range(0, 601, 10)) | {401} | set(np.linspace(601, len(frames)-1, 21).round().astype(int)))
     if viewer:
         (viewer/'tutorial25').mkdir(parents=True, exist_ok=True)
     for i, frame in enumerate(frames):
@@ -117,13 +120,13 @@ def extract(folder, viewer=None):
         labels = mesh.point_data['NodeLabel'].astype(int).ravel()
         index = {label: n for n, label in enumerate(labels)}
         a, b, c = [index[label] for label in (30, 28, 13)]
-        cells = mesh.cells_dict['tetra10'][:, :4]
+        cells = mesh.cells_dict['tetra10']
         xyz = mesh.points
-        corners = np.unique(cells[xyz[cells, 2].max(axis=1) <= 1e-7])
-        x, y, z = xyz[corners].T
+        ground_nodes = np.unique(cells[xyz[cells, 2].max(axis=1) <= 1e-7])
+        x, y, z = xyz[ground_nodes].T
         pw = mesh.point_data['Pore water pressure'].ravel() - 10*np.maximum(-1-xyz[:, 2], 0)
         drain = ((z >= -6.00001) & np.isclose(y, 1) & np.isclose(x % 2, 1) & (x <= 19.00001))
-        check(len(corners) == 1166 and drain.sum() == 70 and np.max(abs(pw[corners[drain]])) < 1e-6,
+        check(len(ground_nodes) == 7240 and drain.sum() == 130 and np.max(abs(pw[ground_nodes[drain]])) < 1e-6,
               'drain or pressure node count')
         t = float(frame.attrib['timestep'])
         day = (t-1)/86400
@@ -135,11 +138,13 @@ def extract(folder, viewer=None):
         check(len(cells) == (3957 if day == 0 else 4224 if day <= 2 else 4374), 'lift activation')
         if day > 2:
             thickness = (xyz+u)[index[38], 2] - (xyz+u)[index[34], 2]
-            check(abs(thickness-2) < .02, 'second lift thickness at the centreline')
+            if i == 401:
+                check(abs(thickness-2) < .005, 'second lift must start on the settled base')
+            check(1.95 < thickness < 2.01, 'second lift thickness during compression')
         rows.append(dict(day=day, centre_settlement_mm=-1000*u[a, 2], toe_outward_mm=1000*u[b, 0],
-                         probe_excess_kPa=pw[c], peak_abs_excess_kPa=np.max(abs(pw[corners]))))
-        if viewer:
-            section(mesh, pw, (a, b, c), viewer/'tutorial25'/f'{i}.webp')
+                         probe_excess_kPa=pw[c], peak_abs_excess_kPa=np.max(abs(pw[ground_nodes]))))
+        if viewer and i in selected:
+            section(mesh, pw, (a, b, c), viewer/'tutorial25'/f'{selected.index(i)}.webp')
     saved = np.loadtxt(PUBLIC/'tutorial25.csv', delimiter=',', skiprows=1)
     values = np.array([list(r.values()) for r in rows])
     check(values.shape == saved.shape, 'unexpected sequence of accepted states')
@@ -149,8 +154,8 @@ def extract(folder, viewer=None):
     save(folder/'tutorial25.csv', rows)
     if viewer:
         # Match elapsed times within the PLAXIS record. Leave earlier readings blank.
-        history = values.round(8).tolist()
-        for row, day in zip(history, values[:, 0]):
+        history = values[selected].round(8).tolist()
+        for row, day in zip(history, values[selected, 0]):
             exact = np.flatnonzero(abs(plaxis[:, 0] - day) < 1e-8)
             if exact.size:
                 row.extend([float(plaxis[exact[0], 1]), False])

@@ -32,8 +32,8 @@ python benchmarks/tutorial25.py runs/tutorial25 --numgeo /path/to/numgeo
 python benchmarks/tutorial25.py runs/tutorial25 --viewer runs/viewer
 ```
 
-The first command after installation runs the [Tutorial 25 input](benchmarks/tutorial25.zip) in a new directory. The second reads the results, checks the second lift thickness and the three [monitoring histories](benchmarks/tutorial25.csv), and draws all 83 sections. For manual postprocessing, open `run-all-results.pvd` in ParaView and apply `Displacement` at scale 1.
+The first command after installation runs the [Tutorial 25 input](benchmarks/tutorial25.zip) in a new directory. The second reads the results, checks the second lift thickness and the three [monitoring histories](benchmarks/tutorial25.csv), verifies all 692 saved states and draws 83 representative sections. For manual postprocessing, open `run-all-results.pvd` in ParaView and apply `Displacement` at scale 1.
 
-The final step lasts **371,792.194358 seconds**, calculated from the last time in `ref3d.csv` minus the three construction days. Elapsed time excludes the one-second initialisation. The checker requires both solvers to end within 10⁻⁸ day of each other and verifies peak excess pressure across all 1,166 pressure nodes.
+The final step lasts **371,792.194358 seconds**, calculated from the last time in `ref3d.csv` minus the three construction days. Elapsed time excludes the one-second initialisation. The checker requires both solvers to end within 10⁻⁸ day of each other and verifies peak excess pressure across all 7,240 pressure nodes.
 
 [Data dictionary, solver versions and source files](https://github.com/j-machacek/numgeo-soft-soil/tree/main/benchmarks)

@@ -214,11 +214,18 @@ def coupled(root, ng, out):
     with zipfile.ZipFile(PUBLIC/'tutorial25.zip') as archive:
         deck = archive.read('run.inp').decode().lower().replace(' ', '').replace('\r', '')
         check('*modelchange,add,position=deformed\nlift2' in deck, 'second lift placement')
+        check(deck.count('432.0,86400.0,0.01,432.0') == 3, '432 s time steps through day 3')
+        ground = archive.read('t25_road_embankment-mesh.inp').decode().lower().replace(' ', '')
+        check('*element,type=u10p10-stab' in ground, 'quadratic ground pressures')
+        material = archive.read('material-definitions.inp').decode().lower().replace(' ', '')
+        check(material.count('*hydraulic=brooks-corey,swr=0.0') == 4, 'saturated branch of retention law')
         check('*termination' not in deck, 'use a fixed duration for the final hold')
         check(archive.read('reference/tutorial25.csv').splitlines() ==
               (PUBLIC/'tutorial25.csv').read_bytes().splitlines(), 'settlement history')
         native = np.loadtxt(PUBLIC/'tutorial25.csv', delimiter=',', skiprows=1)
-        check(native.shape == (83, 5), 'Tutorial 25 states')
+        check(native.shape == (692, 5), 'Tutorial 25 states')
+        check(np.allclose(native[:601, 0], np.arange(601)/200., atol=1e-10, rtol=0),
+              'construction output times')
         for path, column, scale, offset, target in [
                 ('CENTRE_node_30.dat', 3, -1000, 0, 1),
                 ('TOE_node_28.dat', 1, 1000, 0, 2),
