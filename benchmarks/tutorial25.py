@@ -109,6 +109,7 @@ def extract(folder, viewer=None):
               for name in ('CENTRE', 'TOE', 'PROBE')]
     check(all(len(a) == len(frames) for a in arrays), 'output frequency must be one')
     rows = []
+    max_suction = 0.0
     # Keep the web replay small. Retain every construction milestone and the first
     # state of the second lift. The CSV and the verification use every increment.
     selected = sorted(set(range(0, 601, 10)) | {401} | set(np.linspace(601, len(frames)-1, 21).round().astype(int)))
@@ -122,9 +123,18 @@ def extract(folder, viewer=None):
         a, b, c = [index[label] for label in (30, 28, 13)]
         cells = mesh.cells_dict['tetra10']
         xyz = mesh.points
-        ground_nodes = np.unique(cells[xyz[cells, 2].max(axis=1) <= 1e-7])
+        ground = cells[xyz[cells, 2].max(axis=1) <= 1e-7]
+        ground_nodes = np.unique(ground)
         x, y, z = xyz[ground_nodes].T
-        pw = mesh.point_data['Pore water pressure'].ravel() - 10*np.maximum(-1-xyz[:, 2], 0)
+        pressure = mesh.point_data['Pore water pressure'].ravel()
+        # Bound quadratic pressure throughout each tetrahedron with its Bernstein
+        # coefficients. A midside coefficient equals 2 p_mid - (p_i + p_j)/2.
+        edges = np.array([[0, 1], [1, 2], [0, 2], [0, 3], [1, 3], [2, 3]])
+        mid = 2*pressure[ground[:, 4:]] - .5*pressure[ground[:, edges]].sum(axis=2)
+        minimum = min(pressure[ground_nodes].min(), mid.min())
+        check(np.isfinite(minimum) and minimum > -1000, 'ground left the saturated branch')
+        max_suction = max(max_suction, -minimum)
+        pw = pressure - 10*np.maximum(-1-xyz[:, 2], 0)
         drain = ((z >= -6.00001) & np.isclose(y, 1) & np.isclose(x % 2, 1) & (x <= 19.00001))
         check(len(ground_nodes) == 7240 and drain.sum() == 130 and np.max(abs(pw[ground_nodes[drain]])) < 1e-6,
               'drain or pressure node count')
@@ -165,6 +175,7 @@ def extract(folder, viewer=None):
                 row.extend([None, False])
         payload = json.dumps(history, allow_nan=False, separators=(',', ':'))
         (viewer/'tutorial25.js').write_bytes(('window.numgeoRoad='+payload+';\n').encode())
+    print('Upper bound on suction in the saved ground fields (kPa)', max_suction)
     print(len(rows), 'accepted states checked. Final settlement', round(values[-1, 1], 3), 'mm')
 
 

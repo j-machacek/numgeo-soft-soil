@@ -36,4 +36,8 @@ The first command after installation runs the [Tutorial 25 input](benchmarks/tut
 
 The final step lasts **371,792.194358 seconds**, calculated from the last time in `ref3d.csv` minus the three construction days. Elapsed time excludes the one-second initialisation. The checker requires both solvers to end within 10⁻⁸ day of each other and verifies peak excess pressure across all 7,240 pressure nodes.
 
+[Compare both programs at the same 70 times](benchmarks/tutorial25-times.csv). The four phase ends are recorded in both programs. Intermediate numgeo values are linearly interpolated where needed.
+
+The ground uses U10P10-STAB to give the pressure field ten nodes per tetrahedron. The numgeo retention settings keep the ground saturated. The checker verifies this throughout each element at every saved state. PLAXIS uses *Ignore suction* with effective saturation equal to one. Its fill transmits water, while the numgeo example holds the original ground surface at zero excess pressure.
+
 [Data dictionary, solver versions and source files](https://github.com/j-machacek/numgeo-soft-soil/tree/main/benchmarks)

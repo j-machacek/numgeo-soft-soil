@@ -33,7 +33,11 @@ Stress is in kPa, nodal positions and displacements in m, strain dimensionless. 
 
 ## Tutorial 25
 
-The ground uses U10P10-STAB tetrahedra with quadratic pore pressure and displacement. The ten drains constrain 130 pressure nodes. A Brooks–Corey retention curve with an air-entry pressure of 1,000 kPa keeps the model on the saturated branch. This value is a numerical setting for the benchmark.
+The U10P10-STAB ground elements carry displacement and pressure at ten nodes. This lets pressure vary between adjacent drains. The numgeo input uses a Brooks–Corey air-entry pressure of 1,000 kPa to keep the ground saturated. The checker bounds the suction throughout each quadratic tetrahedron at every saved state. The largest bound is below 0.004 kPa.
+
+PLAXIS 3D Tutorial 06 assigns the USDA Clay class to peat and clay and enables *Ignore suction*. Effective saturation is 1 throughout the ground at each of the four phase ends. The 1,000 kPa setting belongs to numgeo. PLAXIS allows flow through the fill. The numgeo example fixes excess pressure at zero on the original ground surface and uses dry fill. At day 3 the largest absolute PLAXIS pressure increment on that surface is 0.235 kPa.
+
+`tutorial25-times.csv` pairs each PLAXIS time with the numgeo response. The sample column identifies linear interpolation between recorded states. All four phase ends use recorded values in both programs. `tutorial25-toe.csv` gives outward movement along x = 20 m, y = 0 m at the same four phase ends. Both fields use quadratic tetrahedral shape functions at the original coordinates.
 
 The embankment replay, section and numgeo curve use the same 692-state calculation. The second lift follows the settled first lift through `*Model change, add, position=deformed`. The three input files, reference printouts and time history are in `docs/benchmarks/tutorial25.zip`.
 

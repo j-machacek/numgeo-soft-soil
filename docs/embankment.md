@@ -22,7 +22,7 @@ Construction takes three days, with one day for each 2 m lift and a one-day paus
 Both numgeo and [PLAXIS 3D Tutorial 06](https://bentleysystems.service-now.com/community?id=kb_article&sysparm_article=KB0108018) run to **day 7.303**, after 4.303 days under the full load.
 
 <figure class="ng-system">
-<a href="benchmarks/tutorial25-settlement.svg" title="Open the settlement plot"><img src="benchmarks/tutorial25-settlement.svg" alt="At day 3, centre settlement reaches 816.8 mm in numgeo and 815.4 mm in PLAXIS 3D. At day 7.303, the respective values are 1,040.7 and 1,025.3 mm."></a>
+<a href="benchmarks/tutorial25-settlement.svg" title="Open the settlement plot"><img src="benchmarks/tutorial25-settlement.svg" alt="At day 3, centre settlement reaches 816.8 mm in numgeo and 815.4 mm in PLAXIS 3D. At day 7.303, the respective values are 1,046.2 and 1,025.3 mm."></a>
 <figcaption>Centre settlement at A, positive downwards. Shading marks placement of the two lifts. All four labelled values are recorded solver states.</figcaption>
 </figure>
 
@@ -33,7 +33,7 @@ At the end of filling on day 3, centre settlement reaches **816.79 mm in numgeo*
 <figcaption>The line follows all 692 saved numgeo states. Diamonds sample the 70 PLAXIS states. Shading marks placement of the two lifts.</figcaption>
 </figure>
 
-At the end of the one-day pause the toe has moved **78.0 mm** in numgeo and **66.8 mm** in PLAXIS. By day 7.303 the movements are **180.2 mm** and **175.8 mm**, respectively. These readings describe the ground surface. At a depth of 2 m below B, numgeo predicts 129.2 mm and PLAXIS predicts 111.7 mm.
+At the end of the one-day pause the toe has moved **78.0 mm** in numgeo and **66.8 mm** in PLAXIS. By day 7.303 the movements are **180.2 mm** and **175.8 mm**, respectively. These readings describe the ground surface. At a depth of 2 m below B, numgeo predicts 129.2 mm and PLAXIS predicts 111.7 mm. [Profiles below the toe](benchmarks/tutorial25-toe.svg) · [Data](benchmarks/tutorial25-toe.csv)
 
 The final excess pressure at C is 0.69 kPa in numgeo and 0.77 kPa in PLAXIS. The largest absolute excess pressure in the ground is 0.88 kPa and 0.97 kPa, respectively.
 

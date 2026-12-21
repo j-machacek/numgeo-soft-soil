@@ -245,7 +245,28 @@ def boundaryplots(out, col, roads):
     finish(fig, out, 'column', [NG, PX], top=.85)
 
 
+def toe_profiles(out):
+    data = np.loadtxt(Path(__file__).resolve().parents[1]/'docs/benchmarks/tutorial25-toe.csv',
+                      skiprows=1, delimiter=',')
+    fig, axes = plt.subplots(1, 3, figsize=(10.7, 4.65), sharey=True)
+    for ax, day in zip(axes, np.unique(data[:, 0])[[1, 2, 3]]):
+        profile = data[data[:, 0] == day]
+        ax.axhspan(0, 3, color='#f9f0e9')
+        ax.axhline(3, color='#c0b8b1', lw=.9)
+        ax.grid(axis='y', color='#e5e6eb', linewidth=.8)
+        trace(ax, NG, profile[:, 2], profile[:, 1])
+        trace(ax, PX, profile[:, 3], profile[:, 1], step=5)
+        ax.set(xlim=(-10, 205), ylim=(6.2, -.2), xticks=[0, 50, 100, 150, 200],
+               yticks=np.arange(7), title='Day '+format(day, '.4g'))
+    axes[0].set_ylabel('Depth below toe (m)')
+    axes[1].set_xlabel('Outward horizontal displacement (mm)')
+    axes[0].text(100, 1.65, 'Peat', color=GREY)
+    axes[0].text(100, 4.65, 'Clay', color=GREY)
+    finish(fig, out, 'tutorial25-toe', [NG, 'PLAXIS 3D'], top=.795, bottom=.16)
+
+
 def render(out, lab, pairs, col, roads):
+    toe_profiles(out)
     pairplots(out, pairs)
     soilplots(out, lab)
     boundaryplots(out, col, roads)
