@@ -28,7 +28,6 @@
 .ng-intro .ng-hero {margin: 0; width: 100%;}
 .ng-hero img, .ng-panel img {display:block; width:100%; border-radius:.45rem; height:auto;}
 .md-typeset .ng-hero figcaption {margin: .5rem 0 0; font-size:.73rem; font-style:normal;}
-.md-typeset .ng-hero .ng-film {font-weight:600; white-space:nowrap;}
 .ng-cards {display:grid; grid-template-columns:repeat(4,1fr); gap:.84rem; margin:.9rem 0 1.4rem;}
 .md-typeset .ng-cards a {display:block; border:1px solid var(--md-default-fg-color--lightest); border-top:3px solid var(--ng-clay); padding:.92rem; color:var(--md-default-fg-color); border-radius:.22rem; font-size:.73rem;}
 .ng-cards a:hover, .ng-cards a:focus-visible {background:var(--md-code-bg-color);}
@@ -49,32 +48,9 @@
 .md-typeset .ng-details summary:before {content:none;}
 .ng-panel {padding: .92rem; margin:1rem 0; background:var(--md-code-bg-color); border:1px solid var(--md-default-fg-color--lightest); border-radius:.5rem; font-size:.76rem; font-variant-numeric:tabular-nums;}
 .ng-panel [hidden], .ng-panel[hidden] {display:none!important;}
-.ng-panel button, .ng-panel select {border:1px solid var(--md-default-fg-color--lighter); border-radius:.2rem; background:var(--md-default-bg-color); color:var(--md-default-fg-color); font:inherit; padding:.35rem .65rem; cursor:pointer;}
+.ng-panel button {border:1px solid var(--md-default-fg-color--lighter); border-radius:.2rem; background:var(--md-default-bg-color); color:var(--md-default-fg-color); font:inherit; padding:.35rem .65rem; cursor:pointer;}
 .ng-panel button:hover, .ng-panel button[aria-pressed=true], #ng-play {background:var(--ng-clay); color:var(--md-default-bg-color);}
 .ng-panel input[type=range] {display:block; width:100%; cursor:pointer; margin:.45rem 0; accent-color:var(--ng-clay);}
-.ng-controls {display:grid; grid-template-columns:1.4fr 1fr; gap:.68rem;}
-.ng-controls label {min-width:0; font-size:.7rem; font-weight:600;}
-.ng-controls select {display:block; width:100%; margin-top:.3rem; padding:.39rem; font-weight:400;}
-.ng-panel svg {width:100%; margin-top:.5rem; color:var(--md-default-fg-color); font-size:16px;}
-.ng-panel svg text {fill:currentColor;}
-.ng-panel .ng-stroke {stroke:var(--ng-clay);}
-.ng-panel .ng-symbol {stroke:#5757b6; fill:var(--md-code-bg-color);}
-[data-md-color-scheme=slate] .ng-panel .ng-symbol {stroke:#bbb8ff;}
-.ng-live {display:grid; grid-template-columns:31% minmax(0, 1fr); margin:.6rem 0; gap:.68rem; align-items:center;}
-.ng-shape, .ng-history {min-width:0;}
-.ng-shape {text-align:center; font-size:.66rem; padding:0 .2rem .25rem 0; border-right:1px solid var(--md-default-fg-color--lightest);}
-.ng-shape svg {display:block; max-width:11.5rem; margin:.2rem auto;}
-.ng-shape label {display:inline-flex; align-items:center; gap:.18rem; cursor:pointer;}
-.ng-shape input {appearance:auto; accent-color:var(--ng-clay);}
-.ng-key {display:flex; gap:1.1rem; align-items:center; justify-content:center; font-size:.72rem;}
-.ng-key span {display:flex; gap:.42rem; align-items:center;}
-.ng-key span:first-child:before {content:""; width:1.35rem; border-top:3px solid var(--ng-clay);}
-.ng-key span:last-child:before {content:""; width:.36rem; height:.36rem; border:1.7px solid #5757b6; transform:rotate(45deg);}
-[data-md-color-scheme=slate] .ng-key span:last-child:before {border-color:#bbb8ff;}
-#ng-curve {font-size:21px;}
-#ng-strain {white-space:pre-wrap; font-size:.64rem; text-align:center; line-height:1.55; text-wrap:balance;}
-.ng-stage-lab button {font-size:.68rem;}
-.ng-panel #ng-animate {min-width:3.6rem; background:var(--ng-clay); color:var(--md-default-bg-color);}
 .ng-panel .ng-readouts {border-top:1px solid var(--md-default-fg-color--lightest); padding-top:.55rem;}
 .ng-readouts {display:flex; flex-wrap:wrap; gap:.6rem; margin:.78rem 0 .42rem;}
 .ng-readouts span {flex:1 1 5.2rem; font-size:.65rem; color:var(--md-default-fg-color--light);}
@@ -87,20 +63,14 @@
   .ng-cards {grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 @media (max-width:54em) {
-  .md-typeset .ng-intro, .ng-controls {grid-template-columns:1fr; gap:.85rem;}
+  .md-typeset .ng-intro {grid-template-columns:1fr; gap:.85rem;}
   .ng-panel {padding:.58rem;}
-  .ng-panel svg {font-size:20px;}
   .ng-panel .ng-readouts span {flex-basis:44%;}
   .ng-stage button {padding:.3rem .44rem;}
 }
 @media (max-width:38em) {
-  .ng-cards, .ng-live, .md-typeset .ng-pair {grid-template-columns:1fr; gap:.6rem;}
+  .ng-cards, .md-typeset .ng-pair {grid-template-columns:1fr; gap:.6rem;}
   .md-typeset .ng-pair > a:first-child {margin:0 auto; max-width:17rem;}
-  .ng-shape {display:grid; grid-template-columns:52% 1fr; align-items:center; border:0; border-bottom:1px solid var(--md-default-fg-color--lightest);}
-  .ng-shape svg {grid-row:span 2; margin:.1rem auto;}
-  .ng-shape label {justify-self:center; align-self:start;}
-  #ng-pressure {align-self:end;}
-  #ng-curve {font-size:23px;}
   .ng-cards a img {max-height:8.5rem; object-fit:contain; background:#faf9f6;}
 }
 @media print {

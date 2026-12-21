@@ -178,6 +178,25 @@ def paired(root, ng, cc, out):
     return curves, metrics
 
 
+def plaxis_road(source):
+    """Read the drained 3D history in days, mm and kPa, with settlement positive down."""
+    ref = np.genfromtxt(source, names=True, delimiter=',', dtype=None, encoding='utf-8')
+    check(len(ref) == 70 and (ref['case'] == 'drained').all(), 'PLAXIS 3D history')
+    return np.c_[ref['days'], -1000*ref['centre_uz_m'], 1000*ref['toe_ux_m'],
+                 ref['probe_kPa'], ref['peak_kPa']]
+
+
+def check_road_times(native, plaxis):
+    """Require the same placement times and the same final time in both analyses."""
+    for name, response in [('numgeo', native), ('PLAXIS', plaxis)]:
+        check(np.isfinite(response).all() and (np.diff(response[:, 0]) > 0).all(), name)
+        check(all(np.any(abs(response[:, 0] - d) < 1e-8) for d in (1, 2, 3)),
+              name+' construction stages')
+        check(0 <= response[-1, 4] <= 1, name+' final maximum excess pressure')
+    check(plaxis[-2, 4] > 1, 'PLAXIS pressure stop')
+    check(abs(native[-1, 0] - plaxis[-1, 0]) < 1e-8, 'embankment end times differ')
+
+
 def coupled(root, ng, out):
     col = {}
     for n in (10, 20, 40):
@@ -191,23 +210,15 @@ def coupled(root, ng, out):
     match = ref[ref['phase'] != 'Phase_2']
     col['PLAXIS'] = np.c_[match['day'], -1000*match['uy_m'], match['base_excess_kPa']]
     check(abs(col[40][-1, 0] - match['day'][-1]) < 1e-4, 'column end time')
-    a = np.loadtxt(ng['hold']/'SOIL_ip_1.dat', skiprows=2)
-    hold = {'numgeo': (a[:, 0], -100*a[:, 11])}
-    for model in ('SS', 'SSC'):
-        r = json.loads((root/'plaxis'/f'{model}400.json').read_text())
-        hold[model] = (np.array(r['Time'][1:]), -100*np.array(r['Epsyy'][1:]))
-    for model, (t, y) in hold.items():
-        check(np.allclose(t[399::400], [1, 10, 100]), model)
-        change = y[-1] - y[799]
-        check(.47 < change < .49 if model == 'SSC' else abs(change) < 1e-6, model)
     # Tutorial 25 uses the deformed surface of the first lift when adding Lift2.
     with zipfile.ZipFile(PUBLIC/'tutorial25.zip') as archive:
         deck = archive.read('run.inp').decode().lower().replace(' ', '').replace('\r', '')
         check('*modelchange,add,position=deformed\nlift2' in deck, 'second lift placement')
+        check('*termination' not in deck, 'use a fixed duration for the final hold')
         check(archive.read('reference/tutorial25.csv').splitlines() ==
               (PUBLIC/'tutorial25.csv').read_bytes().splitlines(), 'settlement history')
         native = np.loadtxt(PUBLIC/'tutorial25.csv', delimiter=',', skiprows=1)
-        check(native.shape == (73, 5), 'Tutorial 25 states')
+        check(native.shape == (83, 5), 'Tutorial 25 states')
         for path, column, scale, offset, target in [
                 ('CENTRE_node_30.dat', 3, -1000, 0, 1),
                 ('TOE_node_28.dat', 1, 1000, 0, 2),
@@ -216,21 +227,21 @@ def coupled(root, ng, out):
             check(np.allclose((data[:, 0]-1)/86400, native[:, 0]), path)
             check(np.allclose(data[:, column]*scale+offset, native[:, target],
                               atol=.006 if target < 3 else .0001), path)
-    ref = np.genfromtxt(root/'ref3d.csv', names=True, delimiter=',', dtype=None, encoding='utf-8')
-    check(len(ref) == 70 and (ref['case'] == 'drained').all(), 'PLAXIS 3D history')
-    plaxis = np.c_[ref['days'], -1000*ref['centre_uz_m'], 1000*ref['toe_ux_m'],
-                   ref['probe_kPa'], ref['peak_kPa']]
-    for name, response in [('numgeo', native), ('PLAXIS', plaxis)]:
-        check(np.isfinite(response).all() and (np.diff(response[:, 0]) > 0).all(), name)
-        check(all(np.isclose(response[:, 0], d).any() for d in (1, 2, 3)), name+' construction stages')
-        check(response[-2, 4] > 1 >= response[-1, 4], name+' pressure stop')
-        print(name, 'embankment stop in days, settlement and toe in mm', response[-1, :3])
-    return col, hold, {'numgeo': native, 'PLAXIS': plaxis}
+    plaxis = plaxis_road(root/'ref3d.csv')
+    check_road_times(native, plaxis)
+    duration = float(deck.rsplit('*transient\n', 1)[1].splitlines()[0].split(',')[1])
+    check(abs(duration/86400 + 3 - plaxis[-1, 0]) < 1e-8,
+          'final hold duration in run.inp')
+    for day in (1, 2, 3, plaxis[-1, 0]):
+        a, b = [h[np.argmin(abs(h[:, 0] - day)), 1] for h in (native, plaxis)]
+        print(f'Day {day:.6f}  centre settlement  numgeo {a:.3f} mm  PLAXIS {b:.3f} mm'
+              f'  relative to PLAXIS {100*(a/b-1):+.2f}%')
+    return col, {'numgeo': native, 'PLAXIS': plaxis}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--numgeo', help='rerun native element, hold and column jobs')
+    parser.add_argument('--numgeo', help='rerun native element and column jobs')
     parser.add_argument('--ccx', help='rerun seven jobs with the linked CalculiX executable')
     parser.add_argument('--plots', action='store_true', help='also rebuild plots with Matplotlib')
     parser.add_argument('--out', type=Path, default=HERE.parent/'runs'/'benchmarks')
@@ -252,10 +263,10 @@ def main():
                 cc[k] = solve(args.ccx, directory/'calculix'/(k+'.inp'), root/'linked'/k, True)
         lab = laboratory(root, ng, args.out)
         pairs, pair_rows = paired(root, ng, cc, args.out)
-        column, hold, roads = coupled(root, ng, args.out)
+        column, roads = coupled(root, ng, args.out)
         if args.plots:
             from figures import render
-            render(args.out, lab, pairs, column, hold, roads)
+            render(args.out, lab, pairs, column, roads)
         for row in pair_rows:
             # Traction control permits a residual in the lateral pressure.
             threshold = .01 if row['path'] == 'ss_triaxial' else .001

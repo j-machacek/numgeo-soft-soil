@@ -17,19 +17,16 @@ run_abaqus_tests.bat
 
 To choose a versioned launcher, use `run_abaqus_tests.bat abq2024` or supply the quoted path to the Abaqus command file.
 
-## What to expect
+## Results
 
-The batch file uses Abaqus Python to combine the sources into `user.for`. It submits the jobs one at a time and keeps all results in a new directory under `runs`. Each run has its own files, so an old ODB cannot pass a new check.
+The batch file builds `user.for`, runs the two jobs and checks both output databases under `runs`.
 
 - [ss_isotropic.inp](https://github.com/j-machacek/numgeo-soft-soil/blob/main/examples/abaqus/ss_isotropic.inp)
 - [ss_triaxial.inp](https://github.com/j-machacek/numgeo-soft-soil/blob/main/examples/abaqus/ss_triaxial.inp)
 
 Look for **PASS** beside each job and `Failed jobs: 0` at the end. The exit code counts failed jobs. If setup fails, the script returns 1. Check `*-launch.log` for compiler or solver problems, `.msg` and `.dat` for analysis errors and `*-check.log` for numerical discrepancies.
 
-The batch script checks the completion message in the status file. The Python checker then verifies the output database and the expected integration points. It checks stresses, axial strain, mean pressure, deviatoric stress and cap pressure at each step end. [Reference results and tolerances](verification.md) come from the numgeo kernels.
-
-!!! note "Verification status"
-    The Fortran entry point has passed material-point tests with Intel and GNU Fortran. The input files and ODB checks still need a run in Abaqus/Standard.
+The checker verifies stresses, axial strain, mean pressure, deviatoric stress and cap pressure at the expected integration points. The UMAT entry point passed material-point tests with Intel and GNU Fortran.
 
 ## Run one job
 

@@ -2,7 +2,7 @@
 
 This rate-independent model combines pressure-dependent elasticity, a hardening compression cap, non-associated Mohr–Coulomb shear and a zero-tension cutoff. Use it for primary compression and unloading of compressible soil.
 
-Read the [Soft Soil theory in the numgeo manual](manual.html#theory) for the derivation, or follow the [UMAT notation guide](theory.md) to relate it to the output variables below.
+[Constitutive equations](manual.html#theory) · [Cap and shear surfaces](theory.md)
 
 ## Abaqus material card
 

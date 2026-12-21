@@ -1,81 +1,39 @@
 # Reproduce the benchmarks
 
-The published figures compare solver output at accepted increments. All reference stresses, comparison histories, material inputs and the analysis scripts are available for inspection. You can check the numbers without an Abaqus or PLAXIS installation.
+[Source code](https://github.com/j-machacek/numgeo-soft-soil/archive/refs/heads/main.zip) · [Solver data](benchmarks/data.zip) · [Setup drawings](benchmarks/systems.zip) · [Tutorial 25](benchmarks/tutorial25.zip)
 
-[Get the repository](https://github.com/j-machacek/numgeo-soft-soil/archive/refs/heads/main.zip){ .md-button .md-button--primary } [Raw data](benchmarks/data.zip){ .md-button } [Tutorial 25 model](benchmarks/tutorial25.zip){ .md-button }
+## Archived results
 
-## Check the archived runs
-
-From the repository root with Python 3.12, run
+Run from the repository root with Python 3.12.
 
 ```sh
 python -m pip install numpy matplotlib
 python benchmarks/evaluate.py --plots
 ```
 
-The evaluator writes test summaries and figures to `runs/benchmarks`. Omit `--plots` to check the data using NumPy alone. The plots overlay the physical quantities from each solver.
+The evaluator checks the archived numgeo, CalculiX and PLAXIS results and writes the figures to `runs/benchmarks`. Each SVG in `soiltest-plots.zip` has the same name as its input deck. The horizontal axis gives the fraction of the prescribed path completed.
 
-The solver-independent checks reject missing increments, unexpected point counts, non-finite element output and unmatched loading increments. The test compares each stored integration point, then computes means for plotting. The code checks that the returned native stresses remain within the cap and the Mohr–Coulomb and tension limits, allowing 0.002 kPa for printed precision.
-
-| Check | Regression limit used here |
-|---|---|
-| Six prescribed-deformation cases | Peak absolute stress component and cap difference below 0.001 kPa |
-| Triaxial test with pressure on the sides | Same quantities below 0.01 kPa |
-| PLAXIS SoilTest | Scaled peak below 2% on each path |
-| Undrained SoilTest | Peak pressure difference below 1 kPa and lateral total-pressure residual below 0.2 kPa |
-| Drained hold | Less than 10⁻⁶ percentage points of additional compression between days 10 and 100 |
-| 2D column | Pressure at the base at most 1 kPa at the stop and 142–143 mm surface settlement in the three native runs |
-| Road | Check the second lift placement and three monitoring histories. Both solvers must reach the 1 kPa domain limit. |
-
-These thresholds serve as regression checks on the supplied data. Use the actual discrepancy appropriate to the engineering quantity of interest. For example, inspect horizontal displacement separately when assessing an embankment next to an existing foundation.
-
-## System drawings and specimen deformation
-
-[Download the 16 vector drawings](benchmarks/systems.zip) or regenerate them and the [interactive specimen](validation.md#explore-every-path) using Python’s standard library.
+## Solver runs
 
 ```sh
-python benchmarks/schematics.py
+python tests/run.py
+python benchmarks/evaluate.py --ccx /path/to/ccx --numgeo /path/to/numgeo --plots
 ```
 
-The geometry follows the input decks. The construction diagram reads the stopping times from `tutorial25.csv` and `ref3d.csv`. For each of the 78 SoilTest paths the specimen uses the exported normal strains and engineering shear from `plaxis/*.json` in the same archive. The display applies γₓᵧ as horizontal sliding of the top face. The magnification is constant along each path. The checkbox restores physical scale. The displayed percentages are always unscaled.
+Use a [CalculiX build linked with the UMAT](calculix.md) and a numgeo executable with Soft Soil. The two switches rerun seven CalculiX tests, their native counterparts, all 78 SoilTest paths and the clay column with 10, 20 and 40 layers. Five of the seven native counterparts are also SoilTest paths. The PLAXIS histories come from the 2026.1 export.
 
-## Solve the material and column problems
-
-Supply one or both executables. The [CalculiX build](calculix.md) must include the UMAT. A native numgeo build with Soft Soil is required for the native tests.
-
-```sh
-python benchmarks/evaluate.py --ccx /path/to/linked/ccx --numgeo /path/to/numgeo --plots
-```
-
-With both switches this launches seven CalculiX jobs, 78 native SoilTest replays, two native companions for the original UMAT examples, one drained hold and three column meshes. The program stages the decks in temporary directories and reads the new solver output. This command checks the archived Tutorial 25 and PLAXIS histories. The next section explains how to rerun the embankment. Keep the default output folder for comparisons. Developers can add `--out docs/benchmarks` to refresh the published numerical figures after review.
-
-The [source and data dictionary](https://github.com/j-machacek/numgeo-soft-soil/tree/main/benchmarks) explain the files. To run a particular native element case manually, copy its `inp/*.inp` file to a fresh directory as `a.inp` and run `numgeo inp=a out=a ncpus=1`. The output under `a-print-out` contains the stress and state history.
+For [Abaqus/Standard](abaqus.md), run `run_abaqus_tests.bat` in an Abaqus command prompt. These two jobs await a licensed solver run.
 
 ## Embankment
 
-The [Tutorial 25 download](benchmarks/tutorial25.zip) contains the same model used in the film. The second lift is placed on the settled first lift using `*Model change, add, position=deformed`. Choose a numgeo executable that supports this option, Soft Soil and Hardening Soil MC.
-
 ```sh
-python -m pip install meshio matplotlib
+python -m pip install meshio
 python benchmarks/tutorial25.py runs/tutorial25 --numgeo /path/to/numgeo
 python benchmarks/tutorial25.py runs/tutorial25 --viewer runs/viewer
 ```
 
-The first calculation extracts the input files into a new directory and runs the solver. To solve manually, extract the model and run `numgeo inp=run out=run ncpus=3` in that folder. Open `run-all-results.pvd` alongside the `run-out` directory. Apply the displacement vector with scale factor **1**.
+The first command after installation runs the [Tutorial 25 input](benchmarks/tutorial25.zip) in a new directory. The second reads the results, checks the second lift thickness and the three [monitoring histories](benchmarks/tutorial25.csv), and draws all 83 sections. For manual postprocessing, open `run-all-results.pvd` in ParaView and apply `Displacement` at scale 1.
 
-For an existing run, omit `--numgeo` and pass the run directory. The checker reads all 73 accepted states, verifies the thickness of the second lift, then checks the 1 kPa stop using 1,166 pressure nodes. It compares centre settlement at node 30, toe movement at node 28 and excess pressure at node 13 with the [published history](benchmarks/tutorial25.csv). The optional `--viewer` export draws a section for every saved state.
+The final step lasts **371,792.194358 seconds**, calculated from the last time in `ref3d.csv` minus the three construction days. Elapsed time excludes the one-second initialisation. The checker requires both solvers to end within 10⁻⁸ day of each other and verifies peak excess pressure across all 1,166 pressure nodes.
 
-## Compiler and Abaqus checks
-
-```sh
-python tests/run.py
-python tests/run.py --ccx /path/to/linked/ccx
-```
-
-The standalone GNU Fortran tests check both entry points, engineering shear, a prescribed cap, tangent-only calls, plane strain against 3D, rollback and rejected inputs. The optional switch adds the two original solver decks. To run the separate [Abaqus tests](abaqus.md), use `run_abaqus_tests.bat` in an Abaqus command prompt. These are pending a licensed solver run.
-
-## Provenance and scope
-
-The reference export comes from the Soft Soil chapter of the numgeo manual dated 20 December 2026. A [copy of the numerical data](benchmarks/data.zip) accompanies this site. It records PLAXIS SoilTest, PLAXIS 2D and PLAXIS 3D 2026.1. The input archive and Windows CPU solver hashes are recorded in the data README. The comparisons use CalculiX 2.24 with GNU Fortran and numgeo2026-v2 with the Soft Soil update of 20 December 2026.
-
-The counts refer to **78 distinct Soft Soil stress paths and two boundary-value problems**. The two problems are the 2D clay column and the 3D road embankment. Column mesh refinements and the separate creep control do not increase that count.
+[Data dictionary, solver versions and source files](https://github.com/j-machacek/numgeo-soft-soil/tree/main/benchmarks)

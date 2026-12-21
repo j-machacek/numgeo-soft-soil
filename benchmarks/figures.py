@@ -1,6 +1,8 @@
 # Author: Jan Machacek, jan-machacek@outlook.com
-"""Generate the public figures and Explorer data from the verified histories."""
-import json
+"""Generate the benchmark figures from the verified histories."""
+import tempfile
+import zipfile
+from pathlib import Path
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -20,8 +22,9 @@ plt.rcParams.update({'font.size': 11.5, 'font.family': 'DejaVu Sans',
                      'axes.axisbelow': True, 'axes.titleweight': 'bold', 'axes.titlesize': 12})
 styles = {NG: dict(c=CLAY, lw=2.65),
           CC: dict(c=WATER, marker='o', ls='', mec=WATER, mew=1.6, mfc='white', ms=6.9),
-          PX: dict(c=PL, marker='D', ls='', mec=PL, mew=1.45, mfc='white', ms=6.0),
-          'PLAXIS Creep': dict(c=GREY, lw=2, ls='--')}
+          PX: dict(c=PL, marker='D', ls='', mec=PL, mew=1.45, mfc='white', ms=6.0)}
+styles['PLAXIS 3D'] = styles[PX]
+styles['PLAXIS SoilTest'] = styles[PX]
 
 
 def grid(ax, n=5):
@@ -140,25 +143,78 @@ def soilplots(out, lab):
         axes[2].set(xlabel='Axial compression (%)',
                        ylabel='Excess pressure (kPa)' if excess is not None else 'Axial pressure (kPa)')
         finish(fig, out, key, [NG, PX], top=.83, bottom=.16)
-    # Store only the screen quantities here. All points remain in data.zip.
-    data = {}
-    for key, (raw, pl, v, excess) in lab.items():
-        a = v[:, :, :6].mean(axis=1)
-        arr = [*pq(a), *pq(pl), -a[:,1], -pl[:,1], a[:,3], pl[:,3]]
-        if excess is not None:
-            arr.extend(excess.T)
-        data[key] = np.round(arr, 7).tolist()
-    (out/'paths.js').write_text('window.numgeoPaths='+json.dumps(data, separators=(',', ':'))+';\n',
-                                encoding='utf-8')
+    # Keep one static plot per deck in the download. The page shows selected tests.
+    with tempfile.TemporaryDirectory() as tmp, zipfile.ZipFile(out/'soiltest-plots.zip', 'w') as archive:
+        for key, (raw, pl, v, excess) in lab.items():
+            n = len(pl)
+            x = np.arange(1, n+1)*100/n
+            shear = np.any(np.abs(raw['Gamxy']) > 1e-10)
+            fig, axes = plt.subplots(1, 3, figsize=(12.4, 4.05))
+            axes[0].set_title(key, loc='left')
+            for i, (name, s) in enumerate([(NG, v[:, :, :6].mean(axis=1)), (PX, pl)]):
+                p, q = pq(s)
+                stress = s[:, 3] if shear else -s[:, 1]
+                for ax, y in zip(axes, (p, q, excess[:, i] if excess is not None else stress)):
+                    trace(ax, name, x, y)
+            last = 'Shear stress' if shear else 'Axial pressure'
+            for ax, label in zip(axes, ('Mean pressure p′', 'Deviator q',
+                                        'Excess pore pressure' if excess is not None else last)):
+                grid(ax, 4)
+                ax.set(xlabel='Loading path completed (%)', ylabel=label+' (kPa)',
+                       xlim=(-2.5, 102.5), xticks=range(0, 101, 20))
+                # Avoid expanding round-off in a constant stress component to a full panel.
+                low, high = ax.get_ylim()
+                if high-low < .01:
+                    mid = (low+high)/2
+                    ax.set_ylim(mid-.005, mid+.005)
+                marks = np.linspace(0, n-1, min(16, n), dtype=int)
+                ax.lines[1].set_markevery(marks.tolist())
+            finish(fig, Path(tmp), key, [NG, 'PLAXIS SoilTest'], top=.8, bottom=.16)
+            name = key+'.svg'
+            archive.writestr(zipfile.ZipInfo(name), (Path(tmp)/name).read_bytes(),
+                             compress_type=zipfile.ZIP_DEFLATED)
 
 
-def boundaryplots(out, col, hold, roads):
-    fig, axes = plt.subplots(3, 1, figsize=(8.6, 8.4), sharex=True)
-    monitors = [('A  ·  Centre settlement', 'Settlement (mm)', range(0, 1001, 250)),
-                ('B  ·  Outward toe movement', 'Movement (mm)', range(0, 201, 50)),
+def settlement(out, roads):
+    """Compare the two readings at completion of filling and at the common end time."""
+    fig, ax = plt.subplots(figsize=(8.6, 4.65))
+    grid(ax)
+    ax.set(xlim=(-.05, 7.55), ylim=(1110, -40), xticks=range(8),
+           yticks=range(0, 1001, 250), xlabel='Elapsed time (days)',
+           ylabel='Centre settlement (mm)')
+    for day in (0, 2):
+        ax.axvspan(day, day+1, color='#f8ede3')
+    nt, ns = roads[NG][:, :2].T
+    pt, ps = roads[PX][:, :2].T
+    ax.plot(nt, ns, **styles[NG])
+    ax.plot(pt, ps, color=PL, lw=1.35)
+    marks = [i for i in range(0, len(pt), 4) if min(abs(pt[i]-k) for k in (1, 2, 3)) > .14]
+    marks.extend(np.flatnonzero(np.isin(pt, (1, 2, 3))))
+    ax.plot(pt, ps, markevery=sorted(set(marks)), **styles[PX])
+    for day, left, title in [(3, 3.97, 'End of filling'), (pt[-1], 6.33, 'End of hold')]:
+        # Both solvers saved these times. Use the actual samples for each annotation.
+        n = ns[np.argmin(abs(nt-day))]
+        p = ps[np.argmin(abs(pt-day))]
+        ax.plot(day, p, **styles[PX])
+        ax.plot(day, n, 'o', color=CLAY, ms=6)
+        ax.plot([left, left, day, day], [453, 500, 582, p-48], color='#999eac', lw=1)
+        ax.text(left, 105, title, ha='center', color=INK, fontsize=12, weight='bold')
+        ax.text(left, 197, f'Day {day:.3f}' if day > 3 else 'Day 3',
+                ha='center', color=GREY)
+        for value, color, y in [(n, CLAY, 318), (p, PL, 413)]:
+            ax.text(left+.12, y, f'{value:,.1f} mm', ha='center', color=color, weight='bold')
+        ax.plot([left-.64, left-.46], [299, 299], **styles[NG])
+        ax.plot(left-.55, 394, **styles[PX])
+    finish(fig, out, 'tutorial25-settlement', [NG, 'PLAXIS 3D'], top=.87, bottom=.16)
+
+
+def boundaryplots(out, col, roads):
+    settlement(out, roads)
+    fig, axes = plt.subplots(2, 1, figsize=(8.6, 5.85), sharex=True)
+    monitors = [('B  ·  Outward toe movement', 'Movement (mm)', range(0, 201, 50)),
                 ('C  ·  Excess pore pressure', 'Pressure (kPa)', range(0, 31, 10))]
-    for j, (label, ylabel, ticks) in enumerate(monitors, 1):
-        ax = axes[j-1]
+    for j, (label, ylabel, ticks) in enumerate(monitors, 2):
+        ax = axes[j-2]
         grid(ax, 4)
         ax.set_title(label, loc='left', fontsize=11.5, pad=5)
         ax.set_ylabel(ylabel)
@@ -176,7 +232,7 @@ def boundaryplots(out, col, hold, roads):
         marks.update(np.flatnonzero(np.isin(times, [1, 2, 3])))
         ax.lines[-1].set_markevery(sorted(marks))
     axes[-1].set_xlabel('Elapsed time (days)')
-    finish(fig, out, 'tutorial25-plaxis', [NG, PX], top=.9, bottom=.08)
+    finish(fig, out, 'tutorial25-plaxis', [NG, 'PLAXIS 3D'], top=.85, bottom=.11)
     fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.3))
     for j, ax in enumerate(axes):
         grid(ax)
@@ -187,18 +243,9 @@ def boundaryplots(out, col, hold, roads):
         ax.set_xlim(-.35, 18.4)
         ax.set_xticks([0, 3, 6, 9, 12, 15, 18])
     finish(fig, out, 'column', [NG, PX], top=.85)
-    fig, ax = plt.subplots(figsize=(8, 3.9))
-    grid(ax)
-    for k, label in zip((NG, 'SS', 'SSC'), (NG, PX, 'PLAXIS Creep')):
-        t, y = hold[k]
-        trace(ax, label, t[399:], y[399:])
-    ax.set_xscale('log')
-    ax.set_xticks([1, 2, 5, 10, 20, 50, 100], ['1','2','5','10','20','50','100'])
-    ax.set(xlabel='Elapsed time (days)   ·   log scale', ylabel='Axial compression (%)')
-    finish(fig, out, 'hold', [NG, PX, 'PLAXIS Creep'], top=.85)
 
 
-def render(out, lab, pairs, col, hold, roads):
+def render(out, lab, pairs, col, roads):
     pairplots(out, pairs)
     soilplots(out, lab)
-    boundaryplots(out, col, hold, roads)
+    boundaryplots(out, col, roads)

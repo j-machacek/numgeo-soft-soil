@@ -13,17 +13,17 @@ python benchmarks/schematics.py
 python benchmarks/evaluate.py --numgeo /path/to/numgeo --ccx /path/to/linked/ccx --plots
 ```
 
-Each switch replaces that solver's stored output with a fresh run in temporary directories. Without switches the evaluator reads both archived outputs. Results and test summaries go to `runs/benchmarks`. Use `--plots --out docs/benchmarks` to regenerate the published SVG files and SoilTest explorer data. The field animation uses its own VTU run.
+Each switch replaces that solver's stored output with a fresh run in temporary directories. Without switches the evaluator reads both archived outputs. Results and test summaries go to `runs/benchmarks`. Use `--plots --out docs/benchmarks` to regenerate the published SVG files and the 78 static figures in `soiltest-plots.zip`. The field animation uses its own VTU run.
 
-The plotting code reads the saved Tutorial 25 time history from `docs/benchmarks/tutorial25.csv` for the rapid embankment comparison. The schematic script uses only the Python standard library. It redraws the 16 benchmark diagrams, four index illustrations and the interactive specimen data from the archived histories. It also regenerates `docs/benchmarks/systems.zip`.
+The plotting code reads the saved Tutorial 25 time history from `docs/benchmarks/tutorial25.csv` for the rapid embankment comparison. The schematic script uses only the Python standard library. It redraws the 15 benchmark diagrams and four index illustrations from the archived histories. It also regenerates `docs/benchmarks/systems.zip`.
 
 ## Inside data.zip
 
 | File | Meaning |
 |---|---|
 | paths.csv | 67 initial and 11 independent Soft Soil tests with increment and point counts |
-| plaxis/*.json | PLAXIS SoilTest 2026.1 stress and strain paths, plus two 400-increment-per-stage hold controls. Entry zero is the initial state. |
-| inp/*.inp | Native numgeo laboratory, hold and column decks. The first part of the test name denotes the material family. |
+| plaxis/*.json | PLAXIS SoilTest 2026.1 stress and strain paths. Entry zero is the initial state. |
+| inp/*.inp | Native numgeo laboratory and column decks. The first part of the test name denotes the material family. |
 | numgeo/*/*.dat | Native print histories. The first column is the solver time. In the element tests every point has coordinates, stress, strain and the eight requested state variables. |
 | calculix/*.dat | CalculiX 2.24 integration-point output, including stresses, strains and SDVs at all 16 points |
 | ref2d.csv | PLAXIS 2D column. Phase 1 is the ramp, phase 2 the default hold, phase 3 an alternative hold to the end time of the 40-layer column. |
@@ -33,7 +33,11 @@ Stress is in kPa, nodal positions and displacements in m, strain dimensionless. 
 
 ## Tutorial 25
 
-The films, interactive section and numgeo curve use the same 73 states. The second lift follows the settled first lift through `*Model change, add, position=deformed`. The three input files, reference printouts and time history are in `docs/benchmarks/tutorial25.zip`.
+The embankment replay, section and numgeo curve use the same 83 saved states. The second lift follows the settled first lift through `*Model change, add, position=deformed`. The three input files, reference printouts and time history are in `docs/benchmarks/tutorial25.zip`.
+
+The last of the 70 PLAXIS 3D records in `ref3d.csv` sets the common end time of 7.30315039766138 days. The two lifts and the pause take three days. The final numgeo step therefore runs for (7.30315039766138 − 3) × 86,400 = 371,792.194358 seconds. The pressure threshold remains a diagnostic. Ending numgeo at its first crossing of 1 kPa would shorten the hold.
+
+The day 1, 2, 3 and final comparisons use recorded states from both solvers. Percentages use the PLAXIS reading as the denominator. The viewer marks interpolated PLAXIS settlements with ≈ and leaves times before the first reading unreported.
 
 ```sh
 python -m pip install meshio matplotlib
@@ -41,7 +45,7 @@ python benchmarks/tutorial25.py runs/tutorial25 --numgeo /path/to/numgeo
 python benchmarks/tutorial25.py runs/tutorial25 --viewer runs/viewer
 ```
 
-The first command after installation solves in a new directory. Omit `--numgeo` to check an existing calculation named `run`. The script checks the activated elements, the second lift thickness and the three monitoring points. It checks the pressure stop using all 1,166 pressure nodes in the ground. The optional viewer export writes `tutorial25.js` and 73 images in a `tutorial25` subdirectory. To regenerate the site assets, use `--viewer docs/benchmarks`.
+The first command after installation solves in a new directory. Omit `--numgeo` to check an existing calculation named `run`. The script checks the activated elements, second lift thickness, three monitoring points and maximum excess pressure across all 1,166 pressure nodes in the ground. It verifies that the final time matches the PLAXIS record within 10⁻⁸ day. The optional viewer export writes `tutorial25.js` and 83 images in a `tutorial25` subdirectory. To regenerate the site assets, use `--viewer docs/benchmarks`.
 
 ## Provenance
 

@@ -5,7 +5,6 @@ All source coordinates in the road diagrams are in metres. Only the examples
 of imposed cube deformation exaggerate the movement. No external dependencies.
 """
 import csv
-import json
 import math
 import zipfile
 from pathlib import Path
@@ -199,25 +198,28 @@ def road_boundaries():
 
 def schedule():
     f = Diagram('Two lifts and a one-day pause', 'A two-metre lift on day one and another on day three. '
-                'The final hold ends at a maximum absolute excess pressure of 1 kPa or less.', 378)
+                'Both solvers continue to the same elapsed time after the second lift.', 378)
     f.kicker(34, 39, 'Construction and consolidation')
     with (OUT/'tutorial25.csv').open() as stream:
         end = float(list(csv.DictReader(stream))[-1]['day'])
     with zipfile.ZipFile(OUT/'data.zip') as archive:
         rows = csv.DictReader(archive.read('ref3d.csv').decode('utf-8').splitlines())
         reference = float(list(rows)[-1]['days'])
+    if abs(end-reference) >= 1e-8:
+        raise ValueError('Embankment end times differ')
     X = lambda day: 169 + 99*day
     for v in range(9):
         f.line(X(v), 99, X(v), 273, DIV, 1.5)
         f.center(X(v), 298, str(v), 20, MUTED)
     for j, name in enumerate(['Lift 1', 'Pause', 'Lift 2', 'Consolidation']):
-        f.center(X(j+.5 if j < 3 else 4.25), 82, name, 21, INK, True)
+        f.center(X(j+.5 if j < 3 else (3+end)/2), 82, name, 21, INK, True)
     for name, y, day in [('numgeo', 141, end), ('PLAXIS 3D', 227, reference)]:
         f.text(33, y+7, name, 22, INK, True)
         for start, stop, color in [(0,1,FILL), (1,2,'#e0dcd6'), (2,3,UPPER), (3,day,TINT)]:
             f.rect(X(start), y-18, X(stop)-X(start), 36, color, PAPER)
         for start in [0,2]:
             f.center(X(start+.5), y+7, '2 m', 20, INK, True)
+        f.center(X((3+day)/2), y+7, f'{day-3:.3f} days', 20, WATER, True)
         f.circle(X(day), y, 6, WATER)
         f.text(X(day)+12, y+7, f'{day:.3f} d', 20, WATER, True)
     f.center(X(4), 342, 'Elapsed time (days)', 21, INK)
@@ -288,38 +290,6 @@ def column():
     f.center(718,646,'0.1 d',20,MUTED,True)
     f.center(859,585,'Hold at 20 kPa',21,INK,True)
     f.save('column-system')
-
-
-def hold():
-    f=Diagram('Drained oedometer hold', 'One element with fixed transverse strains. Increase vertical '
-              'effective compression over one day. Observe the response on days 1, 10 and 100.', 455)
-    f.kicker(34,40,'Drained hold   /   zero lateral strain')
-    f.center(214,94,'100 → 120 kPa',26,COPPER,True)
-    f.line(112,114,316,114,COPPER,2.8)
-    for x in (114,164,214,264,314):f.arrow(x,114,x,150)
-    f.rect(105,157,218,191,CLAY,INK)
-    f.rollers(105,157,348,-1)
-    f.rollers(323,157,348)
-    f.fixed(105,323,348)
-    f.center(214,231,'Clay',27,WHITE,True)
-    f.center(214,270,'Δu = 0',24,WHITE)
-    f.center(214,398,'Measure axial strain',22,INK,True)
-    f.line(411,75,411,416,DIV,1.8)
-    f.text(458,96,'Vertical effective pressure (kPa)',25,INK,True)
-    f.trace([(534,142),(534,325),(993,325)],INK,2)
-    f.text(516,170,'120',20,MUTED,False,'end')
-    f.text(516,279,'100',20,MUTED,False,'end')
-    f.rect(822,134,155,190,TINT)
-    f.trace([(534,272),(678,162),(977,162)],COPPER,4)
-    for x,t in [(534,0),(678,1),(822,10),(977,100)]:
-        y=272 if t==0 else 162
-        f.circle(x,y,6,COPPER)
-        f.line(x,y+8,x,323,MUTED,1.5,'4 5')
-        f.center(x,354,str(t),20,MUTED)
-    f.center(900,241,'Creep',21,WATER,True)
-    f.center(900,269,'check',21,WATER,True)
-    f.text(991,398,'Day  ·  stage lengths drawn equally',21,MUTED,False,'end')
-    f.save('hold-system')
 
 
 def cube(f,x,y,layers=1,axis='z',dots=True,L=200,depth=64):
@@ -522,27 +492,6 @@ def cases():
         f.save(file+'-system')
 
 
-def path_shapes():
-    """Export the four in-plane/normal strain histories for the moving unit cube."""
-    geometry = {}
-    with zipfile.ZipFile(OUT/'data.zip') as archive:
-        stream = archive.read('paths.csv').decode('utf-8').splitlines()
-        for record in csv.DictReader(stream):
-            key = record['series']+'_'+record['path']
-            ref = json.loads(archive.read('plaxis/'+key+'.json'))
-            axes = ('Epsxx', 'Epsyy', 'Epszz', 'Gamxy')
-            n = int(record['increments'])
-            assert all(len(ref[axis]) == n+1 for axis in axes)
-            # Extension positive. Engineering shear drawn as horizontal
-            # displacement of the top relative to the bottom.
-            strains = [[round(100*ref[axis][i], 7) for axis in axes] for i in range(1, n+1)]
-            p0 = -sum(ref[name][0] for name in ('SigxxE','SigyyE','SigzzE'))/3
-            geometry[key] = [round(p0, 5), strains]
-    assert len(geometry) == 78 and sum(len(g[1]) for g in geometry.values()) == 13900
-    payload = json.dumps(geometry, allow_nan=False, separators=(',', ':'))
-    (OUT/'deformation.js').write_bytes(('window.numgeoDeformation='+payload+';\n').encode())
-
-
 def thumbnails():
     # Text-free previews for the visual index. Detailed drawings are linked.
     for key in ('soiltest', 'column', 'road', 'solvers'):
@@ -635,7 +584,7 @@ def abaqus():
 
 
 def downloads():
-    names = ['soiltest-system','loading-modes','column-system','hold-system',
+    names = ['soiltest-system','loading-modes','column-system',
              'road-section','road-boundaries','tutorial25-stages','solver-meshes',
              'triaxial-system','cycle-system','clay_oed-system','clay_dss-system',
              'clay_mixed-system','peat_iso-system','independent_dss-system','abaqus-system']
@@ -647,11 +596,11 @@ def downloads():
         z.writestr(zipfile.ZipInfo('README.txt'), (
             'Soft Soil in numgeo  |  Jan Machaček\n\n'
             '01–02  PLAXIS SoilTest specimen and loading modes\n'
-            '03–04  2D coupled column and separate drained hold\n'
-            '05–07  3D embankment, drains and construction stages\n'
-            '08–10  CalculiX UMAT and native numgeo specimens\n'
-            '11–15  Three-solver comparisons\n'
-            '16     Abaqus/Standard input decks\n\n'
+            '03     2D consolidation of a clay column\n'
+            '04–06  3D embankment, drains and construction stages\n'
+            '07–09  CalculiX UMAT and native numgeo specimens\n'
+            '10–14  Three-solver comparisons\n'
+            '15     Abaqus/Standard input decks\n\n'
             'Open the SVGs in a browser or a vector editor.\n'
             'https://j-machacek.github.io/numgeo-soft-soil/\n').encode('utf-8'))
 
@@ -662,7 +611,6 @@ def render():
     road_boundaries()
     schedule()
     column()
-    hold()
     pair()
     control()
     control(False)
@@ -671,7 +619,6 @@ def render():
     cases()
     abaqus()
     thumbnails()
-    path_shapes()
     downloads()
 
 

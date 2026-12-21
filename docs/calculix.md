@@ -6,7 +6,7 @@ See the [seven direct comparisons with native numgeo](verification.md) for stres
 
 <figure class="ng-system">
 <a href="benchmarks/solver-meshes.svg" title="Open the full drawing"><img src="benchmarks/solver-meshes.svg" alt="A 1 m cube modelled with two C3D8 elements in CalculiX and one U8-SOLID-3D element in numgeo."></a>
-<figcaption>The examples use the mesh at left. Inspect the <a href="verification.html#drained-triaxial-compression">drained loading</a> and <a href="verification.html#isotropic-compression-and-unloading">unloading cycle</a> before running them.</figcaption>
+<figcaption>Left, two CalculiX C3D8 elements. Right, one native numgeo U8 solid.</figcaption>
 </figure>
 
 ## Link the UMAT

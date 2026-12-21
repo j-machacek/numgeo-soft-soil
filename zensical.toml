@@ -12,7 +12,7 @@ nav = [
   { "Material" = "material.md" },
   { "Solvers" = [ { "Abaqus/Standard" = "abaqus.md" }, { "CalculiX" = "calculix.md" } ] },
   { "UMAT verification" = "verification.md" },
-  { "PLAXIS validation" = [ { "78 SoilTest paths" = "validation.md" }, { "Consolidation and creep" = "consolidation.md" }, { "3D road embankment" = "embankment.md" } ] },
+  { "PLAXIS validation" = [ { "SoilTest" = "validation.md" }, { "2D clay column" = "consolidation.md" }, { "3D road embankment" = "embankment.md" } ] },
   { "Reproduce" = "reproduce.md" },
 ]
 use_directory_urls = false

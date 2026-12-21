@@ -10,7 +10,7 @@ import zipfile
 
 import meshio
 import numpy as np
-from evaluate import PUBLIC, check, save
+from evaluate import PUBLIC, check, check_road_times, plaxis_road, save
 
 
 def execute(executable, folder):
@@ -101,8 +101,9 @@ def section(mesh, excess, indices, destination):
 def extract(folder, viewer=None):
     deck = (folder/'run.inp').read_text().lower().replace(' ', '')
     check('*modelchange,add,position=deformed\nlift2' in deck, 'check placement of Lift2')
-    check('Termination PEX: GROUND' in (folder/'run.log').read_text(errors='replace'),
-          'missing pressure termination')
+    check('*termination' not in deck, 'the final hold must run to the PLAXIS end time')
+    with zipfile.ZipFile(PUBLIC/'data.zip') as archive:
+        plaxis = plaxis_road(archive.open('ref3d.csv'))
     frames = ET.parse(folder/'run-all-results.pvd').findall('.//DataSet')
     arrays = [np.loadtxt(next((folder/'run-print-out').glob(name+'_node_*.dat')), skiprows=1)
               for name in ('CENTRE', 'TOE', 'PROBE')]
@@ -142,12 +143,22 @@ def extract(folder, viewer=None):
     saved = np.loadtxt(PUBLIC/'tutorial25.csv', delimiter=',', skiprows=1)
     values = np.array([list(r.values()) for r in rows])
     check(values.shape == saved.shape, 'unexpected sequence of accepted states')
-    check(values[-2, 4] > 1 >= values[-1, 4], 'pressure stop')
+    check_road_times(values, plaxis)
     check((np.max(abs(values-saved), axis=0) <= [.0001, .05, .05, .005, .005]).all(),
           'check results against tutorial25.csv')
     save(folder/'tutorial25.csv', rows)
     if viewer:
-        payload = json.dumps(values.round(8).tolist(), allow_nan=False, separators=(',', ':'))
+        # Match elapsed times within the PLAXIS record. Leave earlier readings blank.
+        history = values.round(8).tolist()
+        for row, day in zip(history, values[:, 0]):
+            exact = np.flatnonzero(abs(plaxis[:, 0] - day) < 1e-8)
+            if exact.size:
+                row.extend([float(plaxis[exact[0], 1]), False])
+            elif plaxis[0, 0] < day < plaxis[-1, 0]:
+                row.extend([float(np.interp(day, plaxis[:, 0], plaxis[:, 1])), True])
+            else:
+                row.extend([None, False])
+        payload = json.dumps(history, allow_nan=False, separators=(',', ':'))
         (viewer/'tutorial25.js').write_bytes(('window.numgeoRoad='+payload+';\n').encode())
     print(len(rows), 'accepted states checked. Final settlement', round(values[-1, 1], 3), 'mm')
 

@@ -19,15 +19,13 @@ Both solvers maintain 100 kPa lateral pressure while compressing the [example ma
 
 ![Deviatoric stress against axial compression in CalculiX and native numgeo.](benchmarks/ss_triaxial.svg)
 
-The [drained clay test in the film](validation.md#drained-clay) uses a different material and continues to 10% compression.
-
 ## Isotropic compression and unloading
 
 <figure class="ng-system">
 <a href="benchmarks/cycle-system.svg" title="Open the full drawing"><img src="benchmarks/cycle-system.svg" alt="Compress each axis by 0.2% over 100 increments and unload to 0.19% by increment 120. Keep shear strain at zero."></a>
 </figure>
 
-The reversal at increment 100 separates virgin compression from elastic unloading. The two codes use the same deformation increments and different step clocks.
+The reversal at increment 100 separates virgin compression from elastic unloading. Both solvers use the same strain increments.
 
 ![Mean effective pressure during loading and unloading with a dashed line at increment 100.](benchmarks/ss_isotropic.svg)
 
@@ -35,7 +33,7 @@ For virgin compression with zero cohesion, the analytical solution is **p′ = 1
 
 ## Cap hardening
 
-Both calculations store the cap separately from pressure. It remains at 112.748 kPa on the unloading branch and reaches 162.454 kPa at the end of the triaxial path. Checking the state history matters because the next loading cycle starts from this surface.
+Both calculations store the cap separately from pressure. It remains at 112.748 kPa on the unloading branch and reaches 162.454 kPa at the end of the triaxial path.
 
 ![SDV1 cap pressure through both loading paths with the isotropic unloading interval shaded.](benchmarks/cap.svg)
 
