@@ -1,0 +1,57 @@
+<!-- Author: Jan Machacek -->
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="215" viewBox="0 0 460 215" role="img" aria-labelledby="name description">
+<title id="name">Solvers</title><desc id="description">Illustration for the benchmark index.</desc>
+<g stroke-linecap="round" stroke-linejoin="round" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="460" height="215" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.6"/>
+<polygon points="49.00,62.00 165.00,62.00 206.00,39.04 90.00,39.04" fill="#eee0ca" stroke="#2e2d43" stroke-width="2"/>
+<polygon points="165.00,62.00 206.00,39.04 206.00,155.04 165.00,178.00" fill="#bc9c78" stroke="#2e2d43" stroke-width="2"/>
+<polygon points="49.00,178.00 165.00,178.00 165.00,62.00 49.00,62.00" fill="#e4c69a" stroke="#2e2d43" stroke-width="2"/>
+<polyline points="49.00,120.00 165.00,120.00 206.00,97.04" fill="none" stroke="#2e2d43" stroke-width="2.4"/>
+<polyline points="49.00,120.00 90.00,97.04 206.00,97.04" fill="none" stroke="#57586b" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="82.17800386861437" cy="160.89113889679604" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="82.17800386861437" cy="127.40482328379777" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="105.84936490538902" cy="147.63517671620224" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="105.84936490538902" cy="114.14886110320396" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="149.15063509461095" cy="160.89113889679604" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="149.15063509461095" cy="127.40482328379777" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="172.82199613138562" cy="147.63517671620224" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="172.82199613138562" cy="114.14886110320396" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="82.17800386861437" cy="102.89113889679605" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="82.17800386861437" cy="69.40482328379777" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="105.84936490538902" cy="89.63517671620224" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="105.84936490538902" cy="56.148861103203956" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="149.15063509461095" cy="102.89113889679605" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="149.15063509461095" cy="69.40482328379777" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="172.82199613138562" cy="89.63517671620224" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="172.82199613138562" cy="56.148861103203956" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="49" cy="178.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="165" cy="178.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="206" cy="155.04" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="49" cy="120.0" r="5" fill="#a05023" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="165" cy="120.0" r="5" fill="#a05023" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="206" cy="97.03999999999999" r="5" fill="#a05023" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="90" cy="97.03999999999999" r="5" fill="#a05023" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="49" cy="62.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="165" cy="62.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="206" cy="39.04" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="90" cy="39.04" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<polygon points="257.00,62.00 373.00,62.00 414.00,39.04 298.00,39.04" fill="#eee0ca" stroke="#2e2d43" stroke-width="2"/>
+<polygon points="373.00,62.00 414.00,39.04 414.00,155.04 373.00,178.00" fill="#bc9c78" stroke="#2e2d43" stroke-width="2"/>
+<polygon points="257.00,178.00 373.00,178.00 373.00,62.00 257.00,62.00" fill="#e4c69a" stroke="#2e2d43" stroke-width="2"/>
+<circle cx="290.1780038686144" cy="148.6342967032952" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="290.1780038686144" cy="81.66166547729861" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="313.84936490538905" cy="135.3783345227014" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="313.84936490538905" cy="68.4057032967048" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="357.15063509461095" cy="148.6342967032952" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="357.15063509461095" cy="81.66166547729861" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="380.8219961313856" cy="135.3783345227014" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="380.8219961313856" cy="68.4057032967048" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="257" cy="178.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="373" cy="178.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="414" cy="155.04" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="257" cy="62.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="373" cy="62.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="414" cy="39.04" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="298" cy="39.04" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+</g>
+</svg>

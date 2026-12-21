@@ -1,0 +1,67 @@
+<!-- Author: Jan Machacek -->
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="215" viewBox="0 0 460 215" role="img" aria-labelledby="name description">
+<title id="name">Column</title><desc id="description">Illustration for the benchmark index.</desc>
+<g stroke-linecap="round" stroke-linejoin="round" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="460" height="215" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.6"/>
+<rect x="138" y="53" width="80" height="150" rx="0" fill="#5c697d" stroke="#2e2d43" stroke-width="1.6"/>
+<polyline points="138.00,60.50 218.00,60.50" fill="none" stroke="#92a0b3" stroke-width="1"/>
+<polyline points="138.00,68.00 218.00,68.00" fill="none" stroke="#92a0b3" stroke-width="1"/>
+<polyline points="138.00,75.50 218.00,75.50" fill="none" stroke="#92a0b3" stroke-width="1"/>
+<polyline points="138.00,83.00 218.00,83.00" fill="none" stroke="#92a0b3" stroke-width="1"/>
+<polyline points="138.00,90.50 218.00,90.50" fill="none" stroke="#92a0b3" stroke-width="1"/>
+<polyline points="138.00,98.00 218.00,98.00" fill="none" stroke="#92a0b3" stroke-width="1"/>
+<polyline points="138.00,105.50 218.00,105.50" fill="none" stroke="#92a0b3" stroke-width="1"/>
+<polyline points="138.00,113.00 218.00,113.00" fill="none" stroke="#92a0b3" stroke-width="1"/>
+<polyline points="138.00,120.50 218.00,120.50" fill="none" stroke="#92a0b3" stroke-width="1"/>
+<polyline points="138.00,128.00 218.00,128.00" fill="none" stroke="#92a0b3" stroke-width="1"/>
+<polyline points="138.00,135.50 218.00,135.50" fill="none" stroke="#92a0b3" stroke-width="1"/>
+<polyline points="138.00,143.00 218.00,143.00" fill="none" stroke="#92a0b3" stroke-width="1"/>
+<polyline points="138.00,150.50 218.00,150.50" fill="none" stroke="#92a0b3" stroke-width="1"/>
+<polyline points="138.00,158.00 218.00,158.00" fill="none" stroke="#92a0b3" stroke-width="1"/>
+<polyline points="138.00,165.50 218.00,165.50" fill="none" stroke="#92a0b3" stroke-width="1"/>
+<polyline points="138.00,173.00 218.00,173.00" fill="none" stroke="#92a0b3" stroke-width="1"/>
+<polyline points="138.00,180.50 218.00,180.50" fill="none" stroke="#92a0b3" stroke-width="1"/>
+<polyline points="138.00,188.00 218.00,188.00" fill="none" stroke="#92a0b3" stroke-width="1"/>
+<polyline points="138.00,195.50 218.00,195.50" fill="none" stroke="#92a0b3" stroke-width="1"/>
+<polyline points="138.00,203.00 218.00,203.00" fill="none" stroke="#2e2d43" stroke-width="3"/>
+<polyline points="147.00,204.00 138.00,214.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="158.00,204.00 149.00,214.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="169.00,204.00 160.00,214.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="180.00,204.00 171.00,214.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="191.00,204.00 182.00,214.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="202.00,204.00 193.00,214.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="213.00,204.00 204.00,214.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="123.00,53.00 123.00,203.00" fill="none" stroke="#2e2d43" stroke-width="2"/>
+<circle cx="130.5" cy="68.0" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="130.5" cy="98.0" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="130.5" cy="128.0" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="130.5" cy="158.0" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="130.5" cy="188.0" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<polyline points="233.00,53.00 233.00,203.00" fill="none" stroke="#2e2d43" stroke-width="2"/>
+<circle cx="225.5" cy="68.0" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="225.5" cy="98.0" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="225.5" cy="128.0" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="225.5" cy="158.0" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="225.5" cy="188.0" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<polyline points="138.00,53.00 218.00,53.00" fill="none" stroke="#00748a" stroke-width="4"/>
+<polyline points="143.00,10.00 143.00,43.05" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="143.00,48.00 147.62,37.00 138.38,37.00" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="178.00,10.00 178.00,43.05" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="178.00,48.00 182.62,37.00 173.38,37.00" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="213.00,10.00 213.00,43.05" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="213.00,48.00 217.62,37.00 208.38,37.00" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="160.00,92.00 160.00,33.50" fill="none" stroke="#86e0e5" stroke-width="4"/>
+<polygon points="160.00,29.00 155.80,39.00 164.20,39.00" fill="#86e0e5" stroke="#86e0e5" stroke-width="1"/>
+<polyline points="160.00,53.00 160.00,33.50" fill="none" stroke="#00748a" stroke-width="3"/>
+<polygon points="160.00,29.00 155.80,39.00 164.20,39.00" fill="#00748a" stroke="#00748a" stroke-width="1"/>
+<polyline points="196.00,92.00 196.00,33.50" fill="none" stroke="#86e0e5" stroke-width="4"/>
+<polygon points="196.00,29.00 191.80,39.00 200.20,39.00" fill="#86e0e5" stroke="#86e0e5" stroke-width="1"/>
+<polyline points="196.00,53.00 196.00,33.50" fill="none" stroke="#00748a" stroke-width="3"/>
+<polygon points="196.00,29.00 191.80,39.00 200.20,39.00" fill="#00748a" stroke="#00748a" stroke-width="1"/>
+<polyline points="266.00,203.00 266.00,53.00 372.00,53.00" fill="none" stroke="#2e2d43" stroke-width="2"/>
+<polyline points="266.00,53.00 372.00,203.00" fill="none" stroke="#00748a" stroke-width="4"/>
+<polyline points="266.00,53.00 350.80,203.00" fill="none" stroke="#a05023" stroke-width="4"/>
+<circle cx="372" cy="203" r="5" fill="#00748a" stroke="none" stroke-width="2"/>
+<circle cx="350.8" cy="203" r="5" fill="#a05023" stroke="none" stroke-width="2"/>
+</g>
+</svg>

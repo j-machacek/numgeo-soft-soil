@@ -1,0 +1,54 @@
+[project]
+site_name = "Soft Soil"
+site_description = "numgeo Soft Soil UMAT for Abaqus/Standard and CalculiX"
+site_author = "Jan Machaček"
+copyright = "Copyright &copy; 2026 Jan Machaček"
+site_url = "https://j-machacek.github.io/numgeo-soft-soil/"
+repo_url = "https://github.com/j-machacek/numgeo-soft-soil"
+repo_name = "numgeo-soft-soil"
+nav = [
+  { "Overview" = "index.md" },
+  { "Theory" = "theory.md" },
+  { "Material" = "material.md" },
+  { "Solvers" = [ { "Abaqus/Standard" = "abaqus.md" }, { "CalculiX" = "calculix.md" } ] },
+  { "UMAT verification" = "verification.md" },
+  { "PLAXIS validation" = [ { "78 SoilTest paths" = "validation.md" }, { "Consolidation and creep" = "consolidation.md" }, { "3D road embankment" = "embankment.md" } ] },
+  { "Reproduce" = "reproduce.md" },
+]
+use_directory_urls = false
+extra_css = ["assets/numgeo.css"]
+extra_javascript = ["assets/explore.js"]
+
+[project.theme]
+variant = "classic"
+language = "en"
+logo = "assets/numgeo-logo-white.png"
+favicon = "assets/favicon.ico"
+features = ["navigation.tabs", "navigation.tabs.sticky", "navigation.footer", "navigation.top", "content.code.copy", "toc.follow"]
+
+[project.theme.font]
+text = "Open Sans"
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "custom"
+toggle.icon = "material/eye"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "custom"
+toggle.icon = "material/eye-outline"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.attr_list]
+[project.markdown_extensions.md_in_html]
+[project.markdown_extensions.toc]
+permalink = true
+[project.markdown_extensions.pymdownx.highlight]
+[project.markdown_extensions.pymdownx.superfences]
+[project.markdown_extensions.pymdownx.inlinehilite]
+
+[project.extra]
+generator = false

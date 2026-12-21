@@ -1,0 +1,78 @@
+<!-- Author: Jan Machacek -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="455" viewBox="0 0 1040 455" role="img" aria-labelledby="name description">
+<title id="name">Drained oedometer hold</title><desc id="description">One brick with fixed transverse strains. Increase vertical effective compression over one day. Observe the response on days 1, 10 and 100.</desc>
+<g stroke-linecap="round" stroke-linejoin="round" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1040" height="455" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.6"/>
+<text x="34" y="40" text-anchor="start" font-size="19" font-weight="700" fill="#a05023">DRAINED HOLD   /   ZERO LATERAL STRAIN</text>
+<text x="214" y="94" text-anchor="middle" font-size="26" font-weight="700" fill="#a05023">100 → 120 kPa</text>
+<polyline points="112.00,114.00 316.00,114.00" fill="none" stroke="#a05023" stroke-width="2.8"/>
+<polyline points="114.00,114.00 114.00,144.60" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="114.00,150.00 119.04,138.00 108.96,138.00" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="164.00,114.00 164.00,144.60" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="164.00,150.00 169.04,138.00 158.96,138.00" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="214.00,114.00 214.00,144.60" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="214.00,150.00 219.04,138.00 208.96,138.00" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="264.00,114.00 264.00,144.60" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="264.00,150.00 269.04,138.00 258.96,138.00" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="314.00,114.00 314.00,144.60" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="314.00,150.00 319.04,138.00 308.96,138.00" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<rect x="105" y="157" width="218" height="191" rx="0" fill="#5c697d" stroke="#2e2d43" stroke-width="1.6"/>
+<polyline points="90.00,157.00 90.00,348.00" fill="none" stroke="#2e2d43" stroke-width="2"/>
+<circle cx="97.5" cy="176.1" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="97.5" cy="214.3" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="97.5" cy="252.5" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="97.5" cy="290.7" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="97.5" cy="328.9" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<polyline points="338.00,157.00 338.00,348.00" fill="none" stroke="#2e2d43" stroke-width="2"/>
+<circle cx="330.5" cy="176.1" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="330.5" cy="214.3" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="330.5" cy="252.5" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="330.5" cy="290.7" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="330.5" cy="328.9" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<polyline points="105.00,348.00 323.00,348.00" fill="none" stroke="#2e2d43" stroke-width="3"/>
+<polyline points="114.00,349.00 105.00,359.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="125.00,349.00 116.00,359.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="136.00,349.00 127.00,359.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="147.00,349.00 138.00,359.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="158.00,349.00 149.00,359.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="169.00,349.00 160.00,359.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="180.00,349.00 171.00,359.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="191.00,349.00 182.00,359.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="202.00,349.00 193.00,359.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="213.00,349.00 204.00,359.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="224.00,349.00 215.00,359.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="235.00,349.00 226.00,359.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="246.00,349.00 237.00,359.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="257.00,349.00 248.00,359.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="268.00,349.00 259.00,359.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="279.00,349.00 270.00,359.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="290.00,349.00 281.00,359.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="301.00,349.00 292.00,359.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="312.00,349.00 303.00,359.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<text x="214" y="231" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">Clay</text>
+<text x="214" y="270" text-anchor="middle" font-size="24" font-weight="400" fill="#ffffff">Δu = 0</text>
+<text x="214" y="398" text-anchor="middle" font-size="22" font-weight="700" fill="#2e2d43">Measure axial strain</text>
+<polyline points="411.00,75.00 411.00,416.00" fill="none" stroke="#d7d4ce" stroke-width="1.8"/>
+<text x="458" y="96" text-anchor="start" font-size="25" font-weight="700" fill="#2e2d43">Vertical effective pressure (kPa)</text>
+<polyline points="534.00,142.00 534.00,325.00 993.00,325.00" fill="none" stroke="#2e2d43" stroke-width="2"/>
+<text x="516" y="170" text-anchor="end" font-size="20" font-weight="400" fill="#57586b">120</text>
+<text x="516" y="279" text-anchor="end" font-size="20" font-weight="400" fill="#57586b">100</text>
+<rect x="822" y="134" width="155" height="190" rx="0" fill="#d2e7e9" stroke="none" stroke-width="1.6"/>
+<polyline points="534.00,272.00 678.00,162.00 977.00,162.00" fill="none" stroke="#a05023" stroke-width="4"/>
+<circle cx="534" cy="272" r="6" fill="#a05023" stroke="none" stroke-width="2"/>
+<polyline points="534.00,280.00 534.00,323.00" fill="none" stroke="#57586b" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="534" y="354" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">0</text>
+<circle cx="678" cy="162" r="6" fill="#a05023" stroke="none" stroke-width="2"/>
+<polyline points="678.00,170.00 678.00,323.00" fill="none" stroke="#57586b" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="678" y="354" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">1</text>
+<circle cx="822" cy="162" r="6" fill="#a05023" stroke="none" stroke-width="2"/>
+<polyline points="822.00,170.00 822.00,323.00" fill="none" stroke="#57586b" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="822" y="354" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">10</text>
+<circle cx="977" cy="162" r="6" fill="#a05023" stroke="none" stroke-width="2"/>
+<polyline points="977.00,170.00 977.00,323.00" fill="none" stroke="#57586b" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="977" y="354" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">100</text>
+<text x="900" y="241" text-anchor="middle" font-size="21" font-weight="700" fill="#00748a">Creep</text>
+<text x="900" y="269" text-anchor="middle" font-size="21" font-weight="700" fill="#00748a">check</text>
+<text x="991" y="398" text-anchor="end" font-size="21" font-weight="400" fill="#57586b">Day  ·  stage lengths drawn equally</text>
+</g>
+</svg>

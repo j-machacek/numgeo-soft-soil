@@ -1,0 +1,30 @@
+<!-- Author: Jan Machacek -->
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="335" viewBox="0 0 470 335" role="img" aria-labelledby="name description">
+<title id="name">Clay   /   mixed loading</title><desc id="description">Shorten x by 0.3% and y by 1%. Extend z by 0.2%. Apply 1% xy shear. Deformation exaggerated.</desc>
+<g stroke-linecap="round" stroke-linejoin="round" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="470" height="335" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.6"/>
+<text x="235" y="37" text-anchor="middle" font-size="22" font-weight="700" fill="#2e2d43">Clay   /   mixed loading</text>
+<polyline points="163.00,88.00 290.00,88.00 290.00,215.00 163.00,215.00 163.00,88.00" fill="none" stroke="#57586b" stroke-width="1.9" stroke-dasharray="5 5"/>
+<polygon points="171.89,215.00 281.11,215.00 309.05,109.59 199.83,109.59" fill="#dbcbad" stroke="#2e2d43" stroke-width="2.1"/>
+<polyline points="196.02,64.00 196.02,99.64" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="196.02,104.59 200.64,93.59 191.40,93.59" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="231.58,64.00 231.58,99.64" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="231.58,104.59 236.20,93.59 226.96,93.59" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="267.14,64.00 267.14,99.64" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="267.14,104.59 271.76,93.59 262.52,93.59" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="169.35,56.00 321.64,56.00" fill="none" stroke="#a05023" stroke-width="3.8"/>
+<polygon points="327.94,56.00 313.94,50.12 313.94,61.88" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="171.89,215.00 281.11,215.00" fill="none" stroke="#2e2d43" stroke-width="3"/>
+<polyline points="180.89,216.00 171.89,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="191.89,216.00 182.89,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="202.89,216.00 193.89,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="213.89,216.00 204.89,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="224.89,216.00 215.89,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="235.89,216.00 226.89,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="246.89,216.00 237.89,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="257.89,216.00 248.89,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="268.89,216.00 259.89,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<text x="235" y="269" text-anchor="middle" font-size="21" font-weight="400" fill="#2e2d43">Shorten x by 0.3% and y by 1%.</text>
+<text x="235" y="300" text-anchor="middle" font-size="21" font-weight="400" fill="#57586b">Extend z by 0.2%. Apply 1% xy shear.</text>
+</g>
+</svg>

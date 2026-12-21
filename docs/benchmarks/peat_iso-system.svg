@@ -1,0 +1,35 @@
+<!-- Author: Jan Machacek -->
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="335" viewBox="0 0 470 335" role="img" aria-labelledby="name description">
+<title id="name">Peat   /   isotropic loading</title><desc id="description">Shorten all three axes by 1%. Volumetric compression reaches 3%. Deformation exaggerated.</desc>
+<g stroke-linecap="round" stroke-linejoin="round" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="470" height="335" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.6"/>
+<text x="235" y="37" text-anchor="middle" font-size="22" font-weight="700" fill="#2e2d43">Peat   /   isotropic loading</text>
+<polyline points="163.00,88.00 290.00,88.00 290.00,215.00 163.00,215.00 163.00,88.00" fill="none" stroke="#57586b" stroke-width="1.9" stroke-dasharray="5 5"/>
+<polygon points="180.78,215.00 272.22,215.00 272.22,105.78 180.78,105.78" fill="#dbcbad" stroke="#2e2d43" stroke-width="2.1"/>
+<polyline points="196.02,64.00 196.02,95.83" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="196.02,100.78 200.64,89.78 191.40,89.78" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="231.58,64.00 231.58,95.83" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="231.58,100.78 236.20,89.78 226.96,89.78" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="267.14,64.00 267.14,95.83" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="267.14,100.78 271.76,89.78 262.52,89.78" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="135.00,138.80 171.38,138.80" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="176.78,138.80 164.78,133.76 164.78,143.84" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="318.00,138.80 281.62,138.80" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="276.22,138.80 288.22,143.84 288.22,133.76" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="135.00,178.17 171.38,178.17" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="176.78,178.17 164.78,173.13 164.78,183.21" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="318.00,178.17 281.62,178.17" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="276.22,178.17 288.22,183.21 288.22,173.13" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="180.78,215.00 272.22,215.00" fill="none" stroke="#2e2d43" stroke-width="3"/>
+<polyline points="189.78,216.00 180.78,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="200.78,216.00 191.78,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="211.78,216.00 202.78,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="222.78,216.00 213.78,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="233.78,216.00 224.78,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="244.78,216.00 235.78,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="255.78,216.00 246.78,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="266.78,216.00 257.78,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<text x="235" y="269" text-anchor="middle" font-size="21" font-weight="400" fill="#2e2d43">Shorten all three axes by 1%.</text>
+<text x="235" y="300" text-anchor="middle" font-size="21" font-weight="400" fill="#57586b">Volumetric compression reaches 3%.</text>
+</g>
+</svg>

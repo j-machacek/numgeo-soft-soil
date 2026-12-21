@@ -1,0 +1,26 @@
+<!-- Author: Jan Machacek -->
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="335" viewBox="0 0 470 335" role="img" aria-labelledby="name description">
+<title id="name">Clay   /   simple shear</title><desc id="description">Move the top 50 mm in x. Keep all normal strains at zero. Deformation exaggerated.</desc>
+<g stroke-linecap="round" stroke-linejoin="round" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="470" height="335" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.6"/>
+<text x="235" y="37" text-anchor="middle" font-size="22" font-weight="700" fill="#2e2d43">Clay   /   simple shear</text>
+<polyline points="163.00,88.00 290.00,88.00 290.00,215.00 163.00,215.00 163.00,88.00" fill="none" stroke="#57586b" stroke-width="1.9" stroke-dasharray="5 5"/>
+<polygon points="163.00,215.00 290.00,215.00 320.48,88.00 193.48,88.00" fill="#dbcbad" stroke="#2e2d43" stroke-width="2.1"/>
+<polyline points="169.35,74.00 324.18,74.00" fill="none" stroke="#a05023" stroke-width="3.8"/>
+<polygon points="330.48,74.00 316.48,68.12 316.48,79.88" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="163.00,215.00 290.00,215.00" fill="none" stroke="#2e2d43" stroke-width="3"/>
+<polyline points="172.00,216.00 163.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="183.00,216.00 174.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="194.00,216.00 185.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="205.00,216.00 196.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="216.00,216.00 207.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="227.00,216.00 218.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="238.00,216.00 229.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="249.00,216.00 240.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="260.00,216.00 251.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="271.00,216.00 262.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="282.00,216.00 273.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<text x="235" y="269" text-anchor="middle" font-size="21" font-weight="400" fill="#2e2d43">Move the top 50 mm in x.</text>
+<text x="235" y="300" text-anchor="middle" font-size="21" font-weight="400" fill="#57586b">Keep all normal strains at zero.</text>
+</g>
+</svg>

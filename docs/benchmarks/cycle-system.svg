@@ -1,0 +1,55 @@
+<!-- Author: Jan Machacek -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="445" viewBox="0 0 1040 445" role="img" aria-labelledby="name description">
+<title id="name">Isotropic compression and unloading</title><desc id="description">Three equal normal strains reach 0.20 percent at increment 100 and fall to 0.19 percent at increment 120. Engineering shear is zero.</desc>
+<g stroke-linecap="round" stroke-linejoin="round" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1040" height="445" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.6"/>
+<text x="35" y="38" text-anchor="start" font-size="19" font-weight="700" fill="#a05023">EQUAL COMPRESSION ALONG X, Y AND Z</text>
+<polygon points="102.00,171.00 275.00,171.00 331.00,139.64 158.00,139.64" fill="#eee0ca" stroke="#2e2d43" stroke-width="2"/>
+<polygon points="275.00,171.00 331.00,139.64 331.00,312.64 275.00,344.00" fill="#bc9c78" stroke="#2e2d43" stroke-width="2"/>
+<polygon points="102.00,344.00 275.00,344.00 275.00,171.00 102.00,171.00" fill="#e4c69a" stroke="#2e2d43" stroke-width="2"/>
+<circle cx="102" cy="344.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="275" cy="344.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="331" cy="312.64" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="102" cy="171.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="275" cy="171.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="331" cy="139.64" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="158" cy="139.64" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<polyline points="158.34,102.89 158.34,145.49" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="158.34,150.89 163.38,138.89 153.30,138.89" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="379.00,297.18 320.40,297.18" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="315.00,297.18 327.00,302.22 327.00,292.14" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="98.14,301.69 129.53,266.71" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="133.14,262.69 121.37,268.25 128.88,274.99" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="217.16,102.89 217.16,145.49" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="217.16,150.89 222.20,138.89 212.12,138.89" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="379.00,238.36 320.40,238.36" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="315.00,238.36 327.00,243.40 327.00,233.32" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="156.96,301.69 188.35,266.71" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="191.96,262.69 180.19,268.25 187.70,274.99" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="275.98,102.89 275.98,145.49" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="275.98,150.89 281.02,138.89 270.94,138.89" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="379.00,179.54 320.40,179.54" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="315.00,179.54 327.00,184.58 327.00,174.50" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="215.78,301.69 247.17,266.71" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="250.78,262.69 239.01,268.25 246.52,274.99" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<text x="215" y="402" text-anchor="middle" font-size="21" font-weight="700" fill="#2e2d43">γ = 0 on all three planes</text>
+<polyline points="443.00,82.00 443.00,407.00" fill="none" stroke="#d7d4ce" stroke-width="2"/>
+<text x="477" y="100" text-anchor="start" font-size="24" font-weight="700" fill="#2e2d43">Compression per axis (%)</text>
+<rect x="892" y="159" width="78" height="185" rx="0" fill="#ede2d3" stroke="none" stroke-width="1.6"/>
+<polyline points="552.00,151.00 552.00,344.00 988.00,344.00" fill="none" stroke="#2e2d43" stroke-width="2"/>
+<polyline points="552.00,344.00 892.00,161.00 970.00,170.15" fill="none" stroke="#a05023" stroke-width="4"/>
+<circle cx="552" cy="344" r="6" fill="#a05023" stroke="none" stroke-width="2"/>
+<text x="552" y="377" text-anchor="middle" font-size="20" font-weight="400" fill="#2e2d43">0</text>
+<circle cx="892" cy="161" r="6" fill="#a05023" stroke="none" stroke-width="2"/>
+<text x="892" y="377" text-anchor="middle" font-size="20" font-weight="400" fill="#2e2d43">100</text>
+<circle cx="970" cy="170.15" r="6" fill="#a05023" stroke="none" stroke-width="2"/>
+<text x="970" y="377" text-anchor="middle" font-size="20" font-weight="400" fill="#2e2d43">120</text>
+<text x="534" y="168" text-anchor="end" font-size="20" font-weight="400" fill="#57586b">0.20</text>
+<polyline points="553.00,161.00 884.00,161.00" fill="none" stroke="#57586b" stroke-width="1.6" stroke-dasharray="6 7"/>
+<text x="827" y="248" text-anchor="start" font-size="21" font-weight="700" fill="#a05023">0.19%</text>
+<polyline points="895.00,240.00 933.00,240.00 970.00,178.00" fill="none" stroke="#a05023" stroke-width="1.7"/>
+<text x="971" y="416" text-anchor="end" font-size="20" font-weight="400" fill="#57586b">Increment</text>
+<text x="691" y="324" text-anchor="start" font-size="20" font-weight="700" fill="#2e2d43">Loading</text>
+<text x="932" y="139" text-anchor="middle" font-size="20" font-weight="700" fill="#2e2d43">Unload</text>
+</g>
+</svg>

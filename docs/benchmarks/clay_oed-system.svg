@@ -1,0 +1,40 @@
+<!-- Author: Jan Machacek -->
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="335" viewBox="0 0 470 335" role="img" aria-labelledby="name description">
+<title id="name">Clay   /   confined compression</title><desc id="description">Shorten the y direction by 4%. Prevent both lateral strains. Deformation exaggerated.</desc>
+<g stroke-linecap="round" stroke-linejoin="round" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="470" height="335" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.6"/>
+<text x="235" y="37" text-anchor="middle" font-size="22" font-weight="700" fill="#2e2d43">Clay   /   confined compression</text>
+<polyline points="163.00,88.00 290.00,88.00 290.00,215.00 163.00,215.00 163.00,88.00" fill="none" stroke="#57586b" stroke-width="1.9" stroke-dasharray="5 5"/>
+<polygon points="163.00,215.00 290.00,215.00 290.00,112.13 163.00,112.13" fill="#dbcbad" stroke="#2e2d43" stroke-width="2.1"/>
+<polyline points="148.00,88.00 148.00,215.00" fill="none" stroke="#2e2d43" stroke-width="2"/>
+<circle cx="155.5" cy="103.875" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="155.5" cy="135.625" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="155.5" cy="167.375" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="155.5" cy="199.125" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<polyline points="305.00,88.00 305.00,215.00" fill="none" stroke="#2e2d43" stroke-width="2"/>
+<circle cx="297.5" cy="103.875" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="297.5" cy="135.625" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="297.5" cy="167.375" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="297.5" cy="199.125" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<polyline points="196.02,64.00 196.02,102.18" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="196.02,107.13 200.64,96.13 191.40,96.13" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="231.58,64.00 231.58,102.18" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="231.58,107.13 236.20,96.13 226.96,96.13" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="267.14,64.00 267.14,102.18" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="267.14,107.13 271.76,96.13 262.52,96.13" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="163.00,215.00 290.00,215.00" fill="none" stroke="#2e2d43" stroke-width="3"/>
+<polyline points="172.00,216.00 163.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="183.00,216.00 174.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="194.00,216.00 185.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="205.00,216.00 196.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="216.00,216.00 207.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="227.00,216.00 218.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="238.00,216.00 229.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="249.00,216.00 240.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="260.00,216.00 251.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="271.00,216.00 262.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="282.00,216.00 273.00,226.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<text x="235" y="269" text-anchor="middle" font-size="21" font-weight="400" fill="#2e2d43">Shorten the y direction by 4%.</text>
+<text x="235" y="300" text-anchor="middle" font-size="21" font-weight="400" fill="#57586b">Prevent both lateral strains.</text>
+</g>
+</svg>

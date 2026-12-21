@@ -1,0 +1,108 @@
+<!-- Author: Jan Machacek -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="565" viewBox="0 0 1040 565" role="img" aria-labelledby="name description">
+<title id="name">Two Abaqus/Standard test decks</title><desc id="description">Isotropic cycle in two bricks, and triaxial compression of a single axisymmetric element with a pressure on its outer face.</desc>
+<g stroke-linecap="round" stroke-linejoin="round" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1040" height="565" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.6"/>
+<text x="34" y="39" text-anchor="start" font-size="19" font-weight="700" fill="#a05023">ISOTROPIC CYCLE   /   2 × C3D8</text>
+<text x="550" y="39" text-anchor="start" font-size="19" font-weight="700" fill="#a05023">TRIAXIAL   /   1 × CAX4</text>
+<polyline points="519.00,24.00 519.00,535.00" fill="none" stroke="#d7d4ce" stroke-width="1.8"/>
+<text x="34" y="82" text-anchor="start" font-size="25" font-weight="700" fill="#2e2d43">Equal strain in x, y and z</text>
+<text x="550" y="82" text-anchor="start" font-size="25" font-weight="700" fill="#2e2d43">Axisymmetric section</text>
+<polygon points="118.00,183.00 300.00,183.00 365.00,146.60 183.00,146.60" fill="#eee0ca" stroke="#2e2d43" stroke-width="2"/>
+<polygon points="300.00,183.00 365.00,146.60 365.00,328.60 300.00,365.00" fill="#bc9c78" stroke="#2e2d43" stroke-width="2"/>
+<polygon points="118.00,365.00 300.00,365.00 300.00,183.00 118.00,183.00" fill="#e4c69a" stroke="#2e2d43" stroke-width="2"/>
+<polyline points="118.00,274.00 300.00,274.00 365.00,237.60" fill="none" stroke="#2e2d43" stroke-width="2.4"/>
+<polyline points="118.00,274.00 183.00,237.60 365.00,237.60" fill="none" stroke="#57586b" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="170.19724175508122" cy="338.07721214737916" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="170.19724175508122" cy="285.5383376511232" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="207.7250092524069" cy="317.0616623488768" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="207.7250092524069" cy="264.5227878526208" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="275.2749907475931" cy="338.07721214737916" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="275.2749907475931" cy="285.5383376511232" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="312.8027582449188" cy="317.0616623488768" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="312.8027582449188" cy="264.5227878526208" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="170.19724175508122" cy="247.07721214737919" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="170.19724175508122" cy="194.53833765112324" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="207.7250092524069" cy="226.06166234887678" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="207.7250092524069" cy="173.52278785262087" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="275.2749907475931" cy="247.07721214737919" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="275.2749907475931" cy="194.53833765112324" r="5.6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="312.8027582449188" cy="226.06166234887678" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="312.8027582449188" cy="173.52278785262087" r="5.6" fill="#7e6351" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="118" cy="365.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="300" cy="365.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="365" cy="328.6" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="118" cy="274.0" r="5" fill="#a05023" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="300" cy="274.0" r="5" fill="#a05023" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="365" cy="237.6" r="5" fill="#a05023" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="183" cy="237.6" r="5" fill="#a05023" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="118" cy="183.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="300" cy="183.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="365" cy="146.6" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="183" cy="146.6" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<polyline points="174.55,118.62 174.55,156.22" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="174.55,161.62 179.59,149.62 169.51,149.62" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="429.50,319.50 356.90,319.50" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="351.50,319.50 363.50,324.54 363.50,314.46" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="238.25,118.62 238.25,156.22" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="238.25,161.62 243.29,149.62 233.21,149.62" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="429.50,255.80 356.90,255.80" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="351.50,255.80 363.50,260.84 363.50,250.76" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="301.95,118.62 301.95,156.22" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="301.95,161.62 306.99,149.62 296.91,149.62" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="429.50,192.10 356.90,192.10" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="351.50,192.10 363.50,197.14 363.50,187.06" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="91.00,183.00 91.00,365.00" fill="none" stroke="#57586b" stroke-width="1.5"/>
+<polyline points="85.00,183.00 97.00,183.00" fill="none" stroke="#57586b" stroke-width="1.8"/>
+<polyline points="85.00,365.00 97.00,365.00" fill="none" stroke="#57586b" stroke-width="1.8"/>
+<text x="79" y="281.0" text-anchor="end" font-size="21" font-weight="700" fill="#57586b">1 m</text>
+<polyline points="118.00,402.00 300.00,402.00" fill="none" stroke="#57586b" stroke-width="1.5"/>
+<polyline points="118.00,395.00 118.00,409.00" fill="none" stroke="#57586b" stroke-width="1.8"/>
+<polyline points="300.00,395.00 300.00,409.00" fill="none" stroke="#57586b" stroke-width="1.8"/>
+<text x="209.0" y="391" text-anchor="middle" font-size="21" font-weight="700" fill="#57586b">1 m</text>
+<text x="35" y="454" text-anchor="start" font-size="22" font-weight="700" fill="#2e2d43">Compress all axes to 0.20%.</text>
+<text x="35" y="490" text-anchor="start" font-size="21" font-weight="400" fill="#57586b">Unload to 0.19%. Compare cap</text>
+<text x="35" y="519" text-anchor="start" font-size="21" font-weight="400" fill="#57586b">and mean effective pressure.</text>
+<rect x="658" y="171" width="194" height="194" rx="0" fill="#e4c69a" stroke="#2e2d43" stroke-width="2"/>
+<polyline points="658.00,119.00 658.00,384.00" fill="none" stroke="#2e2d43" stroke-width="2" stroke-dasharray="8 5 2 5"/>
+<text x="631" y="133" text-anchor="middle" font-size="20" font-weight="700" fill="#57586b">Axis</text>
+<polyline points="628.00,171.00 628.00,365.00" fill="none" stroke="#57586b" stroke-width="1.5"/>
+<polyline points="622.00,171.00 634.00,171.00" fill="none" stroke="#57586b" stroke-width="1.8"/>
+<polyline points="622.00,365.00 634.00,365.00" fill="none" stroke="#57586b" stroke-width="1.8"/>
+<text x="616" y="275.0" text-anchor="end" font-size="21" font-weight="700" fill="#57586b">1 m</text>
+<polyline points="658.00,419.00 852.00,419.00" fill="none" stroke="#57586b" stroke-width="1.5"/>
+<polyline points="658.00,412.00 658.00,426.00" fill="none" stroke="#57586b" stroke-width="1.8"/>
+<polyline points="852.00,412.00 852.00,426.00" fill="none" stroke="#57586b" stroke-width="1.8"/>
+<text x="755.0" y="408" text-anchor="middle" font-size="21" font-weight="700" fill="#57586b">Radius 1 m</text>
+<text x="777" y="116" text-anchor="middle" font-size="20" font-weight="700" fill="#a05023">20 mm</text>
+<polyline points="677.00,128.00 677.00,158.60" fill="none" stroke="#a05023" stroke-width="3.4"/>
+<polygon points="677.00,164.00 682.04,152.00 671.96,152.00" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="729.00,128.00 729.00,158.60" fill="none" stroke="#a05023" stroke-width="3.4"/>
+<polygon points="729.00,164.00 734.04,152.00 723.96,152.00" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="781.00,128.00 781.00,158.60" fill="none" stroke="#a05023" stroke-width="3.4"/>
+<polygon points="781.00,164.00 786.04,152.00 775.96,152.00" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="833.00,128.00 833.00,158.60" fill="none" stroke="#a05023" stroke-width="3.4"/>
+<polygon points="833.00,164.00 838.04,152.00 827.96,152.00" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<text x="872" y="192" text-anchor="start" font-size="21" font-weight="700" fill="#a05023">100 kPa</text>
+<polyline points="975.00,213.00 862.40,213.00" fill="none" stroke="#a05023" stroke-width="3.4"/>
+<polygon points="857.00,213.00 869.00,218.04 869.00,207.96" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="975.00,260.00 862.40,260.00" fill="none" stroke="#a05023" stroke-width="3.4"/>
+<polygon points="857.00,260.00 869.00,265.04 869.00,254.96" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="975.00,307.00 862.40,307.00" fill="none" stroke="#a05023" stroke-width="3.4"/>
+<polygon points="857.00,307.00 869.00,312.04 869.00,301.96" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="975.00,354.00 862.40,354.00" fill="none" stroke="#a05023" stroke-width="3.4"/>
+<polygon points="857.00,354.00 869.00,359.04 869.00,348.96" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<circle cx="698.9970238886062" cy="211.9970238886063" r="6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="698.9970238886062" cy="324.0029761113937" r="6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="811.0029761113938" cy="211.9970238886063" r="6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="811.0029761113938" cy="324.0029761113937" r="6" fill="#2e2d43" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="680" cy="372" r="5.3" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.6"/>
+<circle cx="730" cy="372" r="5.3" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.6"/>
+<circle cx="780" cy="372" r="5.3" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.6"/>
+<circle cx="830" cy="372" r="5.3" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.6"/>
+<polyline points="658.00,379.00 852.00,379.00" fill="none" stroke="#2e2d43" stroke-width="2"/>
+<text x="550" y="454" text-anchor="start" font-size="22" font-weight="700" fill="#2e2d43">Hold radial pressure at 100 kPa.</text>
+<text x="550" y="490" text-anchor="start" font-size="21" font-weight="400" fill="#57586b">Lower the top by 2% of the height.</text>
+<text x="550" y="519" text-anchor="start" font-size="21" font-weight="400" fill="#57586b">Prevent vertical motion at the base.</text>
+</g>
+</svg>

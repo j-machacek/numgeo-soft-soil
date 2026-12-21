@@ -1,0 +1,67 @@
+!> author: Jan Machacek, jan-machacek@outlook.com
+!>* 20.12.2026, J. Machacek - Connect the small-strain effective-stress update to the UMAT interface
+
+! Tension-positive stresses. The final components of DSTRAN are engineering shears.
+! All trial variables are local to the integration point and the current iteration.
+subroutine umat(stress,statev,ddsdde,sse,spd,scd,rpl,ddsddt,drplde,drpldt, &
+                stran,dstran,time,dtime,temp,dtemp,predef,dpred,cmname, &
+                ndi,nshr,ntens,nstatv,props,nprops,coords,drot,pnewdt, &
+                celent,dfgrd0,dfgrd1,noel,npt,layer,kspt,jstep,kinc)
+  use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
+  use ngss_precision, only: rk
+  use ngss_host, only: fatal
+  use material_soft_soil_, only: soft_soil, validate_soft_soil, nprops_soft_soil, soft_soil_state_indices
+  implicit none
+  character(80), intent(in) :: cmname
+  integer, intent(in) :: ndi,nshr,ntens,nstatv,nprops,noel,npt,layer,kspt,jstep(*),kinc
+  real(rk), intent(in) :: stran(ntens),dstran(ntens),time(2),dtime,temp,dtemp,predef(*),dpred(*)
+  real(rk), intent(in) :: props(nprops),coords(3),drot(3,3),celent,dfgrd0(3,3),dfgrd1(3,3)
+  real(rk), intent(inout) :: stress(ntens),statev(nstatv),sse,spd,scd,pnewdt
+  real(rk), intent(out) :: ddsdde(ntens,ntens),rpl,ddsddt(ntens),drplde(ntens),drpldt
+  character(80) :: name
+  integer :: i,ns
+  logical :: retry
+  real(rk) :: trial(ntens),history(8)
+  character(200) :: message
+
+  ! No thermal coupling. Energies supplied by the caller are left unchanged.
+  rpl=0.0_rk
+  ddsddt=0.0_rk
+  drplde=0.0_rk
+  drpldt=0.0_rk
+  ddsdde=0.0_rk
+  name=adjustl(cmname)
+  do i=1,len_trim(name)
+    if (name(i:i)>='a' .and. name(i:i)<='z') name(i:i)=achar(iachar(name(i:i))-32)
+  end do
+  if (ndi/=3 .or. (ntens/=4 .and. ntens/=6) .or. nshr/=ntens-3) &
+    call fatal('Use plane strain, axisymmetric or 3D solids (NDI=3, NTENS=4 or 6).',name,noel,npt)
+
+  ns=size(soft_soil_state_indices)
+  if (name/='SOFT-SOIL') call fatal('Expected SOFT-SOIL.',name,noel,npt)
+  if (nprops/=nprops_soft_soil) call fatal('Expected 8 constants.',name,noel,npt)
+  if (nstatv<ns) call fatal('Allocate at least 8 state variables with *DEPVAR.',name,noel,npt)
+  call validate_soft_soil(props,message)
+  if (len_trim(message)>0) call fatal(message,name,noel,npt)
+  if (statev(1)<0.0_rk) call fatal('SDV1 (cap intercept) must be nonnegative.',name,noel,npt)
+
+  if (.not.all(ieee_is_finite(statev(1:ns)))) call fatal('Nonfinite state.',name,noel,npt)
+  trial=stress
+  history(1:ns)=statev(1:ns)
+  retry=.not.all(ieee_is_finite(stress)) .or. .not.all(ieee_is_finite(dstran))
+  if (.not.retry) then
+    call soft_soil(trial,history,ddsdde,dstran,ntens,props,retry)
+
+  end if
+  if (.not.retry) retry=.not.all(ieee_is_finite(trial)) .or. .not.all(ieee_is_finite(history(1:ns))) &
+                        .or. .not.all(ieee_is_finite(ddsdde))
+  if (retry) then
+    ! CalculiX can pass a negative sentinel. Keep a smaller positive host request.
+    ddsdde=0.0_rk
+    if (pnewdt<=0.0_rk .or. pnewdt>0.25_rk) pnewdt=0.25_rk
+  else if (kinc>0) then
+    ! KINC=0 is a stiffness query, never a history update.
+    stress=trial
+    statev(1:ns)=history(1:ns)
+  end if
+end subroutine umat

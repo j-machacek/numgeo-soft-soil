@@ -1,0 +1,60 @@
+<!-- Author: Jan Machacek -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="517" viewBox="0 0 1040 517" role="img" aria-labelledby="name description">
+<title id="name">Construction and consolidation schedules</title><desc id="description">Numbers on the left are days for lift one, pause and lift two. The bars use elapsed days. Circle and diamond show the respective stops.</desc>
+<g stroke-linecap="round" stroke-linejoin="round" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1040" height="517" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.6"/>
+<text x="34" y="40" text-anchor="start" font-size="19" font-weight="700" fill="#a05023">THREE SCHEDULES   /   STRUCTURED MESH</text>
+<rect x="37" y="69" width="25" height="18" rx="0" fill="#a05023" stroke="none" stroke-width="1.6"/>
+<text x="75" y="86" text-anchor="start" font-size="20" font-weight="400" fill="#2e2d43">Placing fill</text>
+<rect x="211" y="69" width="25" height="18" rx="0" fill="#e5c992" stroke="none" stroke-width="1.6"/>
+<text x="248" y="86" text-anchor="start" font-size="20" font-weight="400" fill="#2e2d43">Pause</text>
+<rect x="349" y="69" width="25" height="18" rx="0" fill="#d2e7e9" stroke="none" stroke-width="1.6"/>
+<text x="386" y="86" text-anchor="start" font-size="20" font-weight="400" fill="#2e2d43">Final hold</text>
+<circle cx="590" cy="79" r="7" fill="#2e2d43" stroke="none" stroke-width="2"/>
+<text x="608" y="86" text-anchor="start" font-size="20" font-weight="400" fill="#2e2d43">numgeo stop</text>
+<polygon points="817.00,69.00 826.00,78.00 817.00,87.00 808.00,78.00" fill="#ffffff" stroke="#00748a" stroke-width="3"/>
+<text x="836" y="86" text-anchor="start" font-size="20" font-weight="400" fill="#2e2d43">PLAXIS stop</text>
+<polyline points="267.00,123.00 267.00,425.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<text x="267.0" y="455" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">0</text>
+<polyline points="388.00,123.00 388.00,425.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<text x="388.0" y="455" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">10</text>
+<polyline points="509.00,123.00 509.00,425.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<text x="509.0" y="455" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">20</text>
+<polyline points="630.00,123.00 630.00,425.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<text x="630.0" y="455" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">30</text>
+<polyline points="751.00,123.00 751.00,425.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<text x="751.0" y="455" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">40</text>
+<polyline points="872.00,123.00 872.00,425.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<text x="872.0" y="455" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">50</text>
+<polyline points="993.00,123.00 993.00,425.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<text x="993.0" y="455" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">60</text>
+<text x="35" y="162" text-anchor="start" font-size="23" font-weight="700" fill="#2e2d43">Rapid · drains</text>
+<text x="35" y="190" text-anchor="start" font-size="20" font-weight="400" fill="#57586b">1 / 1 / 1 days</text>
+<rect x="267.0" y="152" width="12.1" height="26" rx="0" fill="#a05023" stroke="none" stroke-width="1.6"/>
+<rect x="279.1" y="152" width="12.1" height="26" rx="0" fill="#e5c992" stroke="none" stroke-width="1.6"/>
+<rect x="291.2" y="152" width="12.1" height="26" rx="0" fill="#a05023" stroke="none" stroke-width="1.6"/>
+<rect x="303.3" y="152" width="52.06811981170267" height="26" rx="0" fill="#d2e7e9" stroke="none" stroke-width="1.6"/>
+<circle cx="344.1410126412037" cy="153" r="7" fill="#2e2d43" stroke="none" stroke-width="2"/>
+<polygon points="355.37,167.00 364.37,176.00 355.37,185.00 346.37,176.00" fill="#ffffff" stroke="#00748a" stroke-width="3"/>
+<text x="379.3681198117027" y="172" text-anchor="start" font-size="20" font-weight="700" fill="#2e2d43">6.38 / 7.30 d</text>
+<text x="35" y="266" text-anchor="start" font-size="23" font-weight="700" fill="#2e2d43">No drains</text>
+<text x="35" y="294" text-anchor="start" font-size="20" font-weight="400" fill="#57586b">2 / 30 / 1 days</text>
+<rect x="267.0" y="256" width="24.2" height="26" rx="0" fill="#a05023" stroke="none" stroke-width="1.6"/>
+<rect x="291.2" y="256" width="363.0" height="26" rx="0" fill="#e5c992" stroke="none" stroke-width="1.6"/>
+<rect x="654.2" y="256" width="12.1" height="26" rx="0" fill="#a05023" stroke="none" stroke-width="1.6"/>
+<rect x="666.3" y="256" width="286.367533902482" height="26" rx="0" fill="#d2e7e9" stroke="none" stroke-width="1.6"/>
+<circle cx="947.9341059837963" cy="257" r="7" fill="#2e2d43" stroke="none" stroke-width="2"/>
+<polygon points="952.67,271.00 961.67,280.00 952.67,289.00 943.67,280.00" fill="#ffffff" stroke="#00748a" stroke-width="3"/>
+<text x="944.667533902482" y="240" text-anchor="end" font-size="20" font-weight="700" fill="#2e2d43">56.28 / 56.67 d</text>
+<text x="35" y="370" text-anchor="start" font-size="23" font-weight="700" fill="#2e2d43">Matched · drains</text>
+<text x="35" y="398" text-anchor="start" font-size="20" font-weight="400" fill="#57586b">2 / 30 / 1 days</text>
+<rect x="267.0" y="360" width="24.2" height="26" rx="0" fill="#a05023" stroke="none" stroke-width="1.6"/>
+<rect x="291.2" y="360" width="363.0" height="26" rx="0" fill="#e5c992" stroke="none" stroke-width="1.6"/>
+<rect x="654.2" y="360" width="12.1" height="26" rx="0" fill="#a05023" stroke="none" stroke-width="1.6"/>
+<rect x="666.3" y="360" width="54.896926364399405" height="26" rx="0" fill="#d2e7e9" stroke="none" stroke-width="1.6"/>
+<circle cx="707.141012361111" cy="361" r="7" fill="#2e2d43" stroke="none" stroke-width="2"/>
+<polygon points="721.20,375.00 730.20,384.00 721.20,393.00 712.20,384.00" fill="#ffffff" stroke="#00748a" stroke-width="3"/>
+<text x="745.1969263643994" y="380" text-anchor="start" font-size="20" font-weight="700" fill="#2e2d43">36.38 / 37.54 d</text>
+<text x="990" y="494" text-anchor="end" font-size="21" font-weight="400" fill="#57586b">Elapsed time (days)</text>
+</g>
+</svg>

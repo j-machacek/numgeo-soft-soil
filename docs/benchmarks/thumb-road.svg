@@ -1,0 +1,67 @@
+<!-- Author: Jan Machacek -->
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="215" viewBox="0 0 460 215" role="img" aria-labelledby="name description">
+<title id="name">Road</title><desc id="description">Illustration for the benchmark index.</desc>
+<g stroke-linecap="round" stroke-linejoin="round" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="460" height="215" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.6"/>
+<rect x="43.0" y="68.0" width="369.59999999999997" height="39.599999999999994" rx="0" fill="#b69b76" stroke="#2e2d43" stroke-width="1.6"/>
+<rect x="43.0" y="107.6" width="369.59999999999997" height="39.599999999999994" rx="0" fill="#5c697d" stroke="#2e2d43" stroke-width="1.6"/>
+<rect x="43.0" y="147.2" width="369.59999999999997" height="52.8" rx="0" fill="#e8cc94" stroke="#2e2d43" stroke-width="1.6"/>
+<polygon points="43.00,68.00 307.00,68.00 227.80,41.60 43.00,41.60" fill="#d2925b" stroke="#2e2d43" stroke-width="2"/>
+<polygon points="43.00,41.60 227.80,41.60 148.60,15.20 43.00,15.20" fill="#e7af7d" stroke="#2e2d43" stroke-width="2"/>
+<polyline points="43.00,81.20 412.60,81.20" fill="none" stroke="#00748a" stroke-width="2" stroke-dasharray="10 5"/>
+<polyline points="56.20,68.00 56.20,147.20" fill="none" stroke="#ffffff" stroke-width="4"/>
+<polyline points="56.20,68.00 56.20,147.20" fill="none" stroke="#00748a" stroke-width="2"/>
+<polyline points="82.60,68.00 82.60,147.20" fill="none" stroke="#ffffff" stroke-width="4"/>
+<polyline points="82.60,68.00 82.60,147.20" fill="none" stroke="#00748a" stroke-width="2"/>
+<polyline points="109.00,68.00 109.00,147.20" fill="none" stroke="#ffffff" stroke-width="4"/>
+<polyline points="109.00,68.00 109.00,147.20" fill="none" stroke="#00748a" stroke-width="2"/>
+<polyline points="135.40,68.00 135.40,147.20" fill="none" stroke="#ffffff" stroke-width="4"/>
+<polyline points="135.40,68.00 135.40,147.20" fill="none" stroke="#00748a" stroke-width="2"/>
+<polyline points="161.80,68.00 161.80,147.20" fill="none" stroke="#ffffff" stroke-width="4"/>
+<polyline points="161.80,68.00 161.80,147.20" fill="none" stroke="#00748a" stroke-width="2"/>
+<polyline points="188.20,68.00 188.20,147.20" fill="none" stroke="#ffffff" stroke-width="4"/>
+<polyline points="188.20,68.00 188.20,147.20" fill="none" stroke="#00748a" stroke-width="2"/>
+<polyline points="214.60,68.00 214.60,147.20" fill="none" stroke="#ffffff" stroke-width="4"/>
+<polyline points="214.60,68.00 214.60,147.20" fill="none" stroke="#00748a" stroke-width="2"/>
+<polyline points="241.00,68.00 241.00,147.20" fill="none" stroke="#ffffff" stroke-width="4"/>
+<polyline points="241.00,68.00 241.00,147.20" fill="none" stroke="#00748a" stroke-width="2"/>
+<polyline points="267.40,68.00 267.40,147.20" fill="none" stroke="#ffffff" stroke-width="4"/>
+<polyline points="267.40,68.00 267.40,147.20" fill="none" stroke="#00748a" stroke-width="2"/>
+<polyline points="293.80,68.00 293.80,147.20" fill="none" stroke="#ffffff" stroke-width="4"/>
+<polyline points="293.80,68.00 293.80,147.20" fill="none" stroke="#00748a" stroke-width="2"/>
+<polyline points="43.00,200.00 412.60,200.00" fill="none" stroke="#2e2d43" stroke-width="3"/>
+<polyline points="52.00,201.00 43.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="63.00,201.00 54.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="74.00,201.00 65.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="85.00,201.00 76.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="96.00,201.00 87.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="107.00,201.00 98.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="118.00,201.00 109.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="129.00,201.00 120.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="140.00,201.00 131.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="151.00,201.00 142.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="162.00,201.00 153.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="173.00,201.00 164.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="184.00,201.00 175.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="195.00,201.00 186.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="206.00,201.00 197.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="217.00,201.00 208.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="228.00,201.00 219.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="239.00,201.00 230.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="250.00,201.00 241.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="261.00,201.00 252.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="272.00,201.00 263.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="283.00,201.00 274.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="294.00,201.00 285.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="305.00,201.00 296.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="316.00,201.00 307.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="327.00,201.00 318.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="338.00,201.00 329.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="349.00,201.00 340.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="360.00,201.00 351.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="371.00,201.00 362.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="382.00,201.00 373.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="393.00,201.00 384.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="404.00,201.00 395.00,211.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+</g>
+</svg>

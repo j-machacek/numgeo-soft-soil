@@ -1,0 +1,170 @@
+<!-- Author: Jan Machacek -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="625" viewBox="0 0 1040 625" role="img" aria-labelledby="name description">
+<title id="name">Examples of imposed loading</title><desc id="description">Six idealised load diagrams. Dashed outlines indicate the initial profiles. The numerical displacement amplitudes differ between materials.</desc>
+<g stroke-linecap="round" stroke-linejoin="round" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1040" height="625" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.6"/>
+<text x="33" y="38" text-anchor="start" font-size="19" font-weight="700" fill="#a05023">LOADING MODES   /   SCHEMATIC DEFORMATIONS</text>
+<polyline points="115.00,104.00 235.00,104.00 235.00,224.00 115.00,224.00 115.00,104.00" fill="none" stroke="#57586b" stroke-width="1.9" stroke-dasharray="5 5"/>
+<polygon points="131.80,224.00 218.20,224.00 218.20,120.80 131.80,120.80" fill="#dbcbad" stroke="#2e2d43" stroke-width="2.1"/>
+<polyline points="146.20,80.00 146.20,110.85" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="146.20,115.80 150.82,104.80 141.58,104.80" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="179.80,80.00 179.80,110.85" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="179.80,115.80 184.42,104.80 175.18,104.80" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="213.40,80.00 213.40,110.85" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="213.40,115.80 218.02,104.80 208.78,104.80" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="87.00,152.00 122.40,152.00" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="127.80,152.00 115.80,146.96 115.80,157.04" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="263.00,152.00 227.60,152.00" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="222.20,152.00 234.20,157.04 234.20,146.96" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="87.00,189.20 122.40,189.20" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="127.80,189.20 115.80,184.16 115.80,194.24" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="263.00,189.20 227.60,189.20" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="222.20,189.20 234.20,194.24 234.20,184.16" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="131.80,224.00 218.20,224.00" fill="none" stroke="#2e2d43" stroke-width="3"/>
+<polyline points="140.80,225.00 131.80,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="151.80,225.00 142.80,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="162.80,225.00 153.80,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="173.80,225.00 164.80,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="184.80,225.00 175.80,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="195.80,225.00 186.80,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="206.80,225.00 197.80,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<text x="175" y="276" text-anchor="middle" font-size="25" font-weight="700" fill="#2e2d43">Isotropic</text>
+<text x="175" y="309" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">All three axes shorten</text>
+<polyline points="461.00,104.00 581.00,104.00 581.00,224.00 461.00,224.00 461.00,104.00" fill="none" stroke="#57586b" stroke-width="1.9" stroke-dasharray="5 5"/>
+<polygon points="461.00,224.00 581.00,224.00 581.00,126.80 461.00,126.80" fill="#dbcbad" stroke="#2e2d43" stroke-width="2.1"/>
+<polyline points="446.00,104.00 446.00,224.00" fill="none" stroke="#2e2d43" stroke-width="2"/>
+<circle cx="453.5" cy="119.0" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="453.5" cy="149.0" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="453.5" cy="179.0" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="453.5" cy="209.0" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<polyline points="596.00,104.00 596.00,224.00" fill="none" stroke="#2e2d43" stroke-width="2"/>
+<circle cx="588.5" cy="119.0" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="588.5" cy="149.0" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="588.5" cy="179.0" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="588.5" cy="209.0" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<polyline points="492.20,80.00 492.20,116.85" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="492.20,121.80 496.82,110.80 487.58,110.80" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="525.80,80.00 525.80,116.85" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="525.80,121.80 530.42,110.80 521.18,110.80" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="559.40,80.00 559.40,116.85" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="559.40,121.80 564.02,110.80 554.78,110.80" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="461.00,224.00 581.00,224.00" fill="none" stroke="#2e2d43" stroke-width="3"/>
+<polyline points="470.00,225.00 461.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="481.00,225.00 472.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="492.00,225.00 483.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="503.00,225.00 494.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="514.00,225.00 505.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="525.00,225.00 516.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="536.00,225.00 527.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="547.00,225.00 538.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="558.00,225.00 549.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="569.00,225.00 560.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<text x="521" y="276" text-anchor="middle" font-size="25" font-weight="700" fill="#2e2d43">Confined</text>
+<text x="521" y="309" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">No lateral strain</text>
+<polyline points="807.00,104.00 927.00,104.00 927.00,224.00 807.00,224.00 807.00,104.00" fill="none" stroke="#57586b" stroke-width="1.9" stroke-dasharray="5 5"/>
+<polygon points="807.00,224.00 927.00,224.00 955.80,104.00 835.80,104.00" fill="#dbcbad" stroke="#2e2d43" stroke-width="2.1"/>
+<polyline points="813.00,90.00 959.50,90.00" fill="none" stroke="#a05023" stroke-width="3.8"/>
+<polygon points="965.80,90.00 951.80,84.12 951.80,95.88" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="807.00,224.00 927.00,224.00" fill="none" stroke="#2e2d43" stroke-width="3"/>
+<polyline points="816.00,225.00 807.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="827.00,225.00 818.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="838.00,225.00 829.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="849.00,225.00 840.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="860.00,225.00 851.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="871.00,225.00 862.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="882.00,225.00 873.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="893.00,225.00 884.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="904.00,225.00 895.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="915.00,225.00 906.00,235.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<text x="867" y="276" text-anchor="middle" font-size="25" font-weight="700" fill="#2e2d43">Simple shear</text>
+<text x="867" y="309" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">Constant volume</text>
+<polyline points="115.00,374.00 235.00,374.00 235.00,494.00 115.00,494.00 115.00,374.00" fill="none" stroke="#57586b" stroke-width="1.9" stroke-dasharray="5 5"/>
+<polygon points="106.00,494.00 244.00,494.00 244.00,395.60 106.00,395.60" fill="#dbcbad" stroke="#2e2d43" stroke-width="2.1"/>
+<polyline points="146.20,350.00 146.20,385.65" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="146.20,390.60 150.82,379.60 141.58,379.60" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="179.80,350.00 179.80,385.65" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="179.80,390.60 184.42,379.60 175.18,379.60" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="213.40,350.00 213.40,385.65" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="213.40,390.60 218.02,379.60 208.78,379.60" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="87.00,422.00 96.60,422.00" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="102.00,422.00 90.00,416.96 90.00,427.04" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="263.00,422.00 253.40,422.00" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="248.00,422.00 260.00,427.04 260.00,416.96" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="87.00,459.20 96.60,459.20" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="102.00,459.20 90.00,454.16 90.00,464.24" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="263.00,459.20 253.40,459.20" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="248.00,459.20 260.00,464.24 260.00,454.16" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="106.00,494.00 244.00,494.00" fill="none" stroke="#2e2d43" stroke-width="3"/>
+<polyline points="115.00,495.00 106.00,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="126.00,495.00 117.00,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="137.00,495.00 128.00,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="148.00,495.00 139.00,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="159.00,495.00 150.00,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="170.00,495.00 161.00,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="181.00,495.00 172.00,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="192.00,495.00 183.00,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="203.00,495.00 194.00,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="214.00,495.00 205.00,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="225.00,495.00 216.00,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="236.00,495.00 227.00,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<text x="175" y="546" text-anchor="middle" font-size="25" font-weight="700" fill="#2e2d43">Compression</text>
+<text x="175" y="579" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">Axial shortening</text>
+<polyline points="461.00,374.00 581.00,374.00 581.00,494.00 461.00,494.00 461.00,374.00" fill="none" stroke="#57586b" stroke-width="1.9" stroke-dasharray="5 5"/>
+<polygon points="471.80,494.00 570.20,494.00 570.20,357.20 471.80,357.20" fill="#dbcbad" stroke="#2e2d43" stroke-width="2.1"/>
+<polyline points="492.20,383.00 492.20,351.15" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="492.20,346.20 487.58,357.20 496.82,357.20" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="525.80,383.00 525.80,351.15" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="525.80,346.20 521.18,357.20 530.42,357.20" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="559.40,383.00 559.40,351.15" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="559.40,346.20 554.78,357.20 564.02,357.20" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="433.00,422.00 462.40,422.00" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="467.80,422.00 455.80,416.96 455.80,427.04" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="609.00,422.00 579.60,422.00" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="574.20,422.00 586.20,427.04 586.20,416.96" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="433.00,459.20 462.40,459.20" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="467.80,459.20 455.80,454.16 455.80,464.24" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="609.00,459.20 579.60,459.20" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="574.20,459.20 586.20,464.24 586.20,454.16" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="471.80,494.00 570.20,494.00" fill="none" stroke="#2e2d43" stroke-width="3"/>
+<polyline points="480.80,495.00 471.80,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="491.80,495.00 482.80,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="502.80,495.00 493.80,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="513.80,495.00 504.80,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="524.80,495.00 515.80,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="535.80,495.00 526.80,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="546.80,495.00 537.80,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="557.80,495.00 548.80,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<text x="521" y="546" text-anchor="middle" font-size="25" font-weight="700" fill="#2e2d43">Extension</text>
+<text x="521" y="579" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">Axial elongation</text>
+<polyline points="807.00,374.00 927.00,374.00 927.00,494.00 807.00,494.00 807.00,374.00" fill="none" stroke="#57586b" stroke-width="1.9" stroke-dasharray="5 5"/>
+<polygon points="815.40,494.00 918.60,494.00 945.00,394.40 841.80,394.40" fill="#dbcbad" stroke="#2e2d43" stroke-width="2.1"/>
+<polyline points="838.20,350.00 838.20,384.45" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="838.20,389.40 842.82,378.40 833.58,378.40" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="871.80,350.00 871.80,384.45" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="871.80,389.40 876.42,378.40 867.18,378.40" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="905.40,350.00 905.40,384.45" fill="none" stroke="#a05023" stroke-width="3"/>
+<polygon points="905.40,389.40 910.02,378.40 900.78,378.40" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="813.00,342.00 957.10,342.00" fill="none" stroke="#a05023" stroke-width="3.8"/>
+<polygon points="963.40,342.00 949.40,336.12 949.40,347.88" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="815.40,494.00 918.60,494.00" fill="none" stroke="#2e2d43" stroke-width="3"/>
+<polyline points="824.40,495.00 815.40,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="835.40,495.00 826.40,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="846.40,495.00 837.40,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="857.40,495.00 848.40,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="868.40,495.00 859.40,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="879.40,495.00 870.40,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="890.40,495.00 881.40,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="901.40,495.00 892.40,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="912.40,495.00 903.40,505.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<text x="867" y="546" text-anchor="middle" font-size="25" font-weight="700" fill="#2e2d43">Mixed</text>
+<text x="867" y="579" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">Compression and shear</text>
+<polyline points="41.00,333.00 998.00,333.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<polyline points="340.00,76.00 340.00,306.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<polyline points="693.00,76.00 693.00,306.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<polyline points="340.00,351.00 340.00,570.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<polyline points="693.00,351.00 693.00,570.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<polyline points="50.00,602.00 112.00,602.00" fill="none" stroke="#57586b" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="127" y="609" text-anchor="start" font-size="19" font-weight="400" fill="#57586b">Initial outline</text>
+<text x="330" y="609" text-anchor="start" font-size="19" font-weight="400" fill="#57586b">Displacements exaggerated for clarity</text>
+</g>
+</svg>

@@ -1,0 +1,87 @@
+<!-- Author: Jan Machacek -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="539" viewBox="0 0 1040 539" role="img" aria-labelledby="name description">
+<title id="name">Triaxial compression</title><desc id="description">Boundary conditions for the drained solver comparison. Axial displacement with constant pressure on the two free transverse faces. The opposite faces are symmetry planes.</desc>
+<g stroke-linecap="round" stroke-linejoin="round" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1040" height="539" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.6"/>
+<text x="34" y="38" text-anchor="start" font-size="19" font-weight="700" fill="#a05023">UMAT SPECIMEN</text>
+<text x="541" y="38" text-anchor="start" font-size="19" font-weight="700" fill="#a05023">TWO FINITE-ELEMENT RUNS</text>
+<polyline points="506.00,28.00 506.00,508.00" fill="none" stroke="#d7d4ce" stroke-width="1.8"/>
+<text x="238" y="91" text-anchor="middle" font-size="23" font-weight="700" fill="#a05023">Prescribed axial shortening</text>
+<polygon points="123.00,208.00 328.00,208.00 391.00,172.72 186.00,172.72" fill="#eee0ca" stroke="#2e2d43" stroke-width="2"/>
+<polygon points="328.00,208.00 391.00,172.72 391.00,377.72 328.00,413.00" fill="#bc9c78" stroke="#2e2d43" stroke-width="2"/>
+<polygon points="123.00,413.00 328.00,413.00 328.00,208.00 123.00,208.00" fill="#e4c69a" stroke="#2e2d43" stroke-width="2"/>
+<polyline points="123.00,310.50 328.00,310.50 391.00,275.22" fill="none" stroke="#2e2d43" stroke-width="2.4"/>
+<polyline points="123.00,310.50 186.00,275.22 391.00,275.22" fill="none" stroke="#57586b" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="123" cy="413.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="328" cy="413.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="391" cy="377.72" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="123" cy="310.5" r="5" fill="#a05023" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="328" cy="310.5" r="5" fill="#a05023" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="391" cy="275.22" r="5" fill="#a05023" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="186" cy="275.22" r="5" fill="#a05023" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="123" cy="208.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="328" cy="208.0" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="391" cy="172.72" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<circle cx="186" cy="172.72" r="5" fill="#ffffff" stroke="#2e2d43" stroke-width="1.7"/>
+<polyline points="175.95,123.12 175.95,180.82" fill="none" stroke="#a05023" stroke-width="3.7"/>
+<polygon points="175.95,187.12 181.83,173.12 170.07,173.12" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="227.20,123.12 227.20,180.82" fill="none" stroke="#a05023" stroke-width="3.7"/>
+<polygon points="227.20,187.12 233.08,173.12 221.32,173.12" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="278.45,123.12 278.45,180.82" fill="none" stroke="#a05023" stroke-width="3.7"/>
+<polygon points="278.45,187.12 284.33,173.12 272.57,173.12" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="329.70,123.12 329.70,180.82" fill="none" stroke="#a05023" stroke-width="3.7"/>
+<polygon points="329.70,187.12 335.58,173.12 323.82,173.12" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="466.50,358.46 379.80,358.46" fill="none" stroke="#a05023" stroke-width="3.6"/>
+<polygon points="373.50,358.46 387.50,364.34 387.50,352.58" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="466.50,294.91 379.80,294.91" fill="none" stroke="#a05023" stroke-width="3.6"/>
+<polygon points="373.50,294.91 387.50,300.79 387.50,289.03" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<polyline points="466.50,231.36 379.80,231.36" fill="none" stroke="#a05023" stroke-width="3.6"/>
+<polygon points="373.50,231.36 387.50,237.24 387.50,225.48" fill="#a05023" stroke="#a05023" stroke-width="1"/>
+<text x="470" y="195" text-anchor="end" font-size="20" font-weight="700" fill="#a05023">100 kPa</text>
+<polyline points="108.00,208.00 108.00,413.00" fill="none" stroke="#2e2d43" stroke-width="2"/>
+<circle cx="115.5" cy="228.5" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="115.5" cy="269.5" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="115.5" cy="310.5" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="115.5" cy="351.5" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<circle cx="115.5" cy="392.5" r="6" fill="#faf9f6" stroke="#2e2d43" stroke-width="1.8"/>
+<polyline points="123.00,413.00 328.00,413.00" fill="none" stroke="#2e2d43" stroke-width="3"/>
+<polyline points="132.00,414.00 123.00,424.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="143.00,414.00 134.00,424.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="154.00,414.00 145.00,424.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="165.00,414.00 156.00,424.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="176.00,414.00 167.00,424.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="187.00,414.00 178.00,424.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="198.00,414.00 189.00,424.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="209.00,414.00 200.00,424.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="220.00,414.00 211.00,424.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="231.00,414.00 222.00,424.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="242.00,414.00 233.00,424.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="253.00,414.00 244.00,424.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="264.00,414.00 255.00,424.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="275.00,414.00 266.00,424.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="286.00,414.00 277.00,424.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="297.00,414.00 288.00,424.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="308.00,414.00 299.00,424.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<polyline points="319.00,414.00 310.00,424.00" fill="none" stroke="#2e2d43" stroke-width="1.45"/>
+<text x="116" y="466" text-anchor="start" font-size="21" font-weight="700" fill="#2e2d43">Symmetry on three faces</text>
+<text x="116" y="500" text-anchor="start" font-size="20" font-weight="400" fill="#57586b">Unit cube  ·  small strain</text>
+<polyline points="58.00,406.00 58.00,331.95" fill="none" stroke="#2e2d43" stroke-width="2.6"/>
+<polygon points="58.00,327.00 53.38,338.00 62.62,338.00" fill="#2e2d43" stroke="#2e2d43" stroke-width="1"/>
+<polyline points="58.00,406.00 88.05,406.00" fill="none" stroke="#2e2d43" stroke-width="2.6"/>
+<polygon points="93.00,406.00 82.00,401.38 82.00,410.62" fill="#2e2d43" stroke="#2e2d43" stroke-width="1"/>
+<text x="58" y="314" text-anchor="middle" font-size="22" font-weight="700" fill="#2e2d43">z</text>
+<text x="89" y="434" text-anchor="middle" font-size="21" font-weight="700" fill="#2e2d43">x</text>
+<text x="226" y="348" text-anchor="middle" font-size="24" font-weight="700" fill="#2e2d43">100 kPa</text>
+<text x="226" y="379" text-anchor="middle" font-size="19" font-weight="400" fill="#2e2d43">initial pressure</text>
+<text x="542" y="97" text-anchor="start" font-size="29" font-weight="700" fill="#2e2d43">2% compression in z</text>
+<text x="542" y="139" text-anchor="start" font-size="21" font-weight="400" fill="#57586b">200 increments at fixed confinement</text>
+<text x="542" y="203" text-anchor="start" font-size="24" font-weight="700" fill="#a05023">CalculiX</text>
+<text x="542" y="239" text-anchor="start" font-size="21" font-weight="400" fill="#2e2d43">Apply 100 kPa on the x and y faces.</text>
+<text x="542" y="298" text-anchor="start" font-size="24" font-weight="700" fill="#a05023">numgeo</text>
+<text x="542" y="334" text-anchor="start" font-size="21" font-weight="400" fill="#2e2d43">Apply 25 kN at each of four corners</text>
+<text x="542" y="364" text-anchor="start" font-size="21" font-weight="400" fill="#2e2d43">per loaded face of the 1 m cube.</text>
+<rect x="541" y="414" width="457" height="81" rx="6" fill="#ece7df" stroke="none" stroke-width="1.6"/>
+<text x="562" y="447" text-anchor="start" font-size="22" font-weight="700" fill="#2e2d43">Compare q and cap pressure</text>
+<text x="562" y="477" text-anchor="start" font-size="21" font-weight="400" fill="#2e2d43">at the same axial strain.</text>
+</g>
+</svg>
