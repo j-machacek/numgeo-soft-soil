@@ -18,11 +18,12 @@
 !
 !>### History
 !>* 20.12.2026, J. Machacek - Implement pressure-dependent elasticity and the multisurface stress update
-!>* 20.12.2026, J. Machacek - Package the numgeo kernel as a standalone UMAT
+!>                          - Evaluate the edge tangent independently of the Hardening Soil models
+!>* 20.12.2026, J. Machacek - Provide the material update through the UMAT interface
 !
 !=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~
 module material_soft_soil_
-  use ngss_precision, only: ik, rk
+  use precision_, only: ik, rk
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
   implicit none
   private
@@ -106,7 +107,7 @@ module material_soft_soil_
   !>* 20.12.2026, J. Machacek - Derive the cap aspect ratio and the normals of the shear surface and potential
   !
   subroutine material_collect_properties(mat,props)
-    use ngss_math, only: pi
+    use numgeo_compatibility_, only: pi
     implicit none
 
     real(rk), parameter :: rad = pi/180.0_rk
@@ -172,8 +173,8 @@ module material_soft_soil_
   !>* 20.12.2026, J. Machacek - Treat null modes at repeated principal stresses under traction control
   !
   subroutine soft_soil(stress,statev,dds_dde,dstrain,ntens,props,request_cutback)
-    use ngss_math, only: cartesian_to_principal_stress
-    use ngss_math, only: edge_tangent
+    use numgeo_compatibility_, only: cartesian_to_principal_stress
+    use numgeo_compatibility_, only: edge_tangent
     implicit none
 
     integer(ik), intent(in) :: ntens
@@ -255,7 +256,7 @@ module material_soft_soil_
   !>* 20.12.2026, J. Machacek - Accumulate cap compaction and plastic shear strain along the substeps
   !
   subroutine integrate_increment(mat,ntens,s0,sv0,dstrain,nsub,sig,sv,el,plastic,ok)
-    use ngss_math, only: Isym, cartesian_to_principal_stress, principal_to_cartesian_stress
+    use numgeo_compatibility_, only: Isym, cartesian_to_principal_stress, principal_to_cartesian_stress
     implicit none
 
     type(material_properties_ty_), intent(in) :: mat
@@ -317,7 +318,7 @@ module material_soft_soil_
   !>* 20.12.2026, J. Machacek - Solve the active consistency equations with a damped Newton iteration
   !
   subroutine plastic_corrector(mat,bulk,g2,tr,pc0,s,pc,epsv,gamma,yielded,ok)
-    use ngss_math, only: simple_linear_solver
+    use numgeo_compatibility_, only: simple_linear_solver
     implicit none
 
     type(material_properties_ty_), intent(in) :: mat

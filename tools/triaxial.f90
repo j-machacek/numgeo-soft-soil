@@ -1,10 +1,24 @@
+!=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~
+!                                          numgeo
+!                Copyright (C) 2018-2026 Jan Machacek, Patrick Staubach
+!=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~
+!
+! PROGRAM: triaxial
+!
 !> author: Jan Machacek, jan-machacek@outlook.com
-!>* 20.12.2026, J. Machacek - Run a drained compression test with constant radial effective pressure
-
-! Standard input: material name, counts, properties, then confinement,
-! positive final axial compression and number of equal increments.
+!> date: 20.12.2026
+!
+! DESCRIPTION:
+!> Drained triaxial compression at constant radial effective pressure. Read the material
+!> name, dimensions, properties, confinement, final axial compression and increment count
+!> from standard input. Write the stress path and cap pressure as comma-separated values.
+!
+!>### History
+!>* 20.12.2026, J. Machacek - Add the drained triaxial compression test
+!
+!=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~
 program triaxial
-  use point_driver
+  use point_driver_
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
   implicit none
   type(point) :: pt,trial

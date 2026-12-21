@@ -1,15 +1,29 @@
+!=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~
+!                                          numgeo
+!                Copyright (C) 2018-2026 Jan Machacek, Patrick Staubach
+!=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~
+!
+! SUBROUTINE: umat
+!
 !> author: Jan Machacek, jan-machacek@outlook.com
-!>* 20.12.2026, J. Machacek - Connect the small-strain effective-stress update to the UMAT interface
-
-! Tension-positive stresses. The final components of DSTRAN are engineering shears.
-! All trial variables are local to the integration point and the current iteration.
+!> date: 20.12.2026
+!
+! DESCRIPTION:
+!> Small-strain effective stress update for Abaqus/Standard and CalculiX. Tensile stresses
+!> are positive. DSTRAN contains engineering shear strains. A rejected trial leaves the
+!> stress and the state variables unchanged and requests a reduction in the time increment.
+!
+!>### History
+!>* 20.12.2026, J. Machacek - Connect the numgeo Soft Soil model to the UMAT interface
+!
+!=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~
 subroutine umat(stress,statev,ddsdde,sse,spd,scd,rpl,ddsddt,drplde,drpldt, &
                 stran,dstran,time,dtime,temp,dtemp,predef,dpred,cmname, &
                 ndi,nshr,ntens,nstatv,props,nprops,coords,drot,pnewdt, &
                 celent,dfgrd0,dfgrd1,noel,npt,layer,kspt,jstep,kinc)
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
-  use ngss_precision, only: rk
-  use ngss_host, only: fatal
+  use precision_, only: rk
+  use umat_host_, only: fatal
   use material_soft_soil_, only: soft_soil, validate_soft_soil, nprops_soft_soil, soft_soil_state_indices
   implicit none
   character(80), intent(in) :: cmname

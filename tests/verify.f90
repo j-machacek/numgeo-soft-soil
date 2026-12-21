@@ -1,8 +1,23 @@
+!=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~
+!                                          numgeo
+!                Copyright (C) 2018-2026 Jan Machacek, Patrick Staubach
+!=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~
+!
+! PROGRAM: verify
+!
 !> author: Jan Machacek, jan-machacek@outlook.com
-!>* 20.12.2026, J. Machacek - Check the host interface, state history and independent reference paths
-
+!> date: 20.12.2026
+!
+! DESCRIPTION:
+!> Verify the UMAT interface, initialisation, state updates and tangent at a material point.
+!> Exercise the input checks and the response to a rejected increment.
+!
+!>### History
+!>* 20.12.2026, J. Machacek - Add regression tests for the standalone Soft Soil UMAT
+!
+!=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~
 program verify
-  use point_driver
+  use point_driver_
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite,ieee_value,ieee_quiet_nan
   implicit none
   type(point) :: initial,pt,other,saved
@@ -100,8 +115,16 @@ program verify
   print '(a)', 'PASS Soft Soil material-point checks'
 
 contains
+  !=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~
+  !
   !> author: Jan Machacek, jan-machacek@outlook.com
-  !>* 20.12.2026, J. Machacek - Check finite values against independent targets
+  !> date: 20.12.2026
+  !
+  !> Check that a numerical result is finite and agrees with its reference value.
+  !
+  !>### History
+  !>* 20.12.2026, J. Machacek - Check absolute tolerances for the reference paths
+  !
   subroutine near(actual,target,tol,label)
     real(rk), intent(in) :: actual,target,tol
     character(*), intent(in) :: label

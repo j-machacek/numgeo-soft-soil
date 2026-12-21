@@ -1,8 +1,23 @@
+!=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~
+!                                          numgeo
+!                Copyright (C) 2018-2026 Jan Machacek, Patrick Staubach
+!=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~
+!
+! MODULE: point_driver_
+!
 !> author: Jan Machacek, jan-machacek@outlook.com
-!>* 20.12.2026, J. Machacek - Exercise the public UMAT at a single material point
-
-module point_driver
-  use ngss_precision, only: rk
+!> date: 20.12.2026
+!
+! DESCRIPTION:
+!> Store stress, strain, history and tangent for one material point.
+!> The advance procedure passes an increment to the same UMAT used by the solvers.
+!
+!>### History
+!>* 20.12.2026, J. Machacek - Add the material point driver
+!
+!=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~
+module point_driver_
+  use precision_, only: rk
   implicit none
   type point
     character(80) :: name='SOFT-SOIL'
@@ -14,8 +29,16 @@ module point_driver
   end type point
 contains
 
+  !=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~
+  !
   !> author: Jan Machacek, jan-machacek@outlook.com
-  !>* 20.12.2026, J. Machacek - Pass separate work arrays and the actual host dimensions
+  !> date: 20.12.2026
+  !
+  !> Pass separate work arrays and the actual host dimensions to UMAT.
+  !
+  !>### History
+  !>* 20.12.2026, J. Machacek - Implement a single material point increment
+  !
   subroutine advance(pt,de)
     class(point), intent(inout) :: pt
     real(rk), intent(in) :: de(6)
@@ -46,4 +69,4 @@ contains
     pt%strain(1:n)=pt%strain(1:n)+de(1:n)
     pt%inc=pt%inc+1
   end subroutine advance
-end module point_driver
+end module point_driver_

@@ -72,4 +72,4 @@ Specify the pressure intercept in SDV1. Leave the other values zero. With all SD
 
 The update subdivides the strain path and differentiates the complete path numerically when plastic flow or subdivision occurs. The tangent can be unsymmetric.
 
-**Formulation** · PLAXIS 3D Material Models Manual, 2026.1, chapter 10. The intersection rule and regularization are implementation choices in the numgeo model. [Inspect the kernel](https://github.com/j-machacek/numgeo-soft-soil/blob/main/src/soft_soil.f90).
+**Formulation** · PLAXIS 3D Material Models Manual, 2026.1, chapter 10. The intersection rule and regularization are implementation choices in the numgeo model. [Inspect the kernel](https://github.com/j-machacek/numgeo-soft-soil/blob/main/src/material_soft_soil_.f90).

@@ -25,7 +25,7 @@ def run(cmd, **kwargs):
 def test_points():
     # The XIT stub is used only here. Never link it into a solver.
     run([sys.executable, ROOT / 'tools/bundle.py', 'user.for'])
-    point = ROOT / 'tools/point.f90'
+    point = ROOT / 'tools/point_driver_.f90'
     for host in ('abaqus', 'calculix'):
         sources = ['user.for', ROOT / 'tests/xit.f90'] if host == 'abaqus' else [ROOT / 'src/ccx_umat.f90']
         exe = Path.cwd() / (host + '.exe')

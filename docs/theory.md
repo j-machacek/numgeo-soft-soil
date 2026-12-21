@@ -26,4 +26,4 @@ Use the modified indices λ∗ and κ∗. They describe slopes in logarithmic pr
 
 A prescribed cap is an isotropic pressure intercept. An anisotropic initial stress can imply an equivalent pressure greater than the mean. Check that the initial cap contains that stress state. The [UMAT material card](material.md) shows how to prescribe SDV1, how the code handles a smaller intercept and how all eight state variables are ordered.
 
-For the constitutive update itself, see [the integration algorithm](manual.html#local-integration-algorithm) and the [Fortran kernel](https://github.com/j-machacek/numgeo-soft-soil/blob/main/src/soft_soil.f90).
+For the constitutive update itself, see [the integration algorithm](manual.html#local-integration-algorithm) and the [Fortran kernel](https://github.com/j-machacek/numgeo-soft-soil/blob/main/src/material_soft_soil_.f90).

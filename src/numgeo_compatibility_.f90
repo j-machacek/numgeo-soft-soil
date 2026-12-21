@@ -1,15 +1,24 @@
-! numgeo | Copyright (C) 2018-2026 Jan Machacek, Patrick Staubach
+!=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~
+!                                          numgeo
+!                Copyright (C) 2018-2026 Jan Machacek, Patrick Staubach
+!=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~
+!
+! MODULE: numgeo_compatibility_
+!
 !> author: Jan Machacek, jan-machacek@outlook.com
-!>* 20.12.2026, J. Machacek - Extract the tensor utilities needed by the standalone model
-
-module ngss_precision
-  use, intrinsic :: iso_fortran_env, only: real64
-  implicit none
-  integer, parameter :: ik = kind(1), rk = real64
-end module ngss_precision
-
-module ngss_math
-  use ngss_precision, only: rk, ik
+!> date: 20.12.2026
+!
+! DESCRIPTION:
+!> Standalone numgeo routines for stress transformations, the symmetric fourth-order identity,
+!> linear systems and the tangent at a Mohr-Coulomb edge. The stress vector uses the order
+!> [xx, yy, zz, xy, xz, yz] in three dimensions.
+!
+!>### History
+!>* 20.12.2026, J. Machacek - Collect the numgeo utilities required by the Soft Soil material model
+!
+!=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~
+module numgeo_compatibility_
+  use precision_, only: rk, ik
   implicit none
   private
   public :: pi, cartesian_to_principal_stress, principal_to_cartesian_stress
@@ -41,7 +50,7 @@ contains
   !>* 24.10.2024, J. Machacek - Initial version
   !
   subroutine cartesian_to_principal_stress(ntens, stress, xN1, xN2, xN3, S1, S2, S3)
-    use ngss_precision, only: rk, ik
+    use precision_, only: rk, ik
     implicit none
     integer, intent(in) :: ntens
     real(rk), intent(in), dimension(ntens) :: stress
@@ -202,7 +211,7 @@ contains
   !>* 24.10.2024, J. Machacek - Initial version
   !
   subroutine principal_to_cartesian_stress(s1, s2, s3, xN1, xN2, xN3, ntens, stress)
-    use ngss_precision, only: rk, ik
+    use precision_, only: rk, ik
     implicit none
     real(rk), intent(in) :: s1
     real(rk), intent(in) :: s2
@@ -264,7 +273,7 @@ contains
     !>* 20.12.2026, J. Machacek - Stop before dividing by a zero pivot when info is present
     !
     subroutine simple_linear_solver(A, b, x, N, info)
-      use ngss_precision, only: rk, ik
+      use precision_, only: rk, ik
       implicit none
 
       integer(ik)              , intent(in)    :: N  !! size of the linear system.
@@ -390,4 +399,4 @@ contains
     end do
   end subroutine edge_tangent
 
-end module ngss_math
+end module numgeo_compatibility_
