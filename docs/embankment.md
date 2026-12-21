@@ -7,6 +7,14 @@ Construction takes three days, with one day for each 2 m lift and a one-day paus
 <figcaption>Section through the centreline and right slope. Soft Soil describes the peat and clay. The fill and sand use Hardening Soil with Mohr–Coulomb shear.</figcaption>
 </figure>
 
+
+| Region | Elevation (m) | Mechanical response |
+|---|---|---|
+| Fill | 0 to +4 | Hardening Soil with Mohr–Coulomb shear, activated in two lifts |
+| Peat | 0 to −3 | Soft Soil, λ∗ = 0.15, κ∗ = 0.03 |
+| Clay | −3 to −6 | Soft Soil, λ∗ = 0.05, κ∗ = 0.01 |
+| Sand | −6 to −10 | Hardening Soil with Mohr–Coulomb shear |
+
 [Solver input](benchmarks/tutorial25.zip) · [692 numgeo states](benchmarks/tutorial25.csv) · [PLAXIS data](benchmarks/data.zip) · [Reproduction steps](reproduce.md#embankment)
 
 ## Comparison with PLAXIS 3D
@@ -53,31 +61,3 @@ The replay shows settlement and excess pore pressure at **1× displacement**. Th
 </div>
 
 The slider shows 83 selected states, including both lift completions and the first increment of the second lift. The values at A compare settlement at the same time. The ≈ symbol marks linear interpolation between PLAXIS samples. Other readings are from numgeo. The maximum covers 7,240 pressure nodes.
-
-## Model and boundary conditions
-
-<figure class="ng-system">
-<a href="benchmarks/road-boundaries.svg" title="Open the full drawing"><img src="benchmarks/road-boundaries.svg" alt="Plan of a 2 m wide strip. Ten drains are at mid-width. The monitoring points are on the front face. The section shows the hydraulic boundaries, side rollers and fixed base."></a>
-<figcaption>The plan separates the measurement plane from the drain row. The lower drawing shows the full 60 m domain.</figcaption>
-</figure>
-
-The 60 m × 2 m strip contains 3,957 coupled ground tetrahedra and 417 fill tetrahedra with a total of 7,937 nodes.
-
-| Region | Elevation (m) | Mechanical response |
-|---|---|---|
-| Fill | 0 to +4 | Hardening Soil with Mohr–Coulomb shear, activated in two lifts |
-| Peat | 0 to −3 | Soft Soil, λ∗ = 0.15, κ∗ = 0.03 |
-| Clay | −3 to −6 | Soft Soil, λ∗ = 0.05, κ∗ = 0.01 |
-| Sand | −6 to −10 | Hardening Soil with Mohr–Coulomb shear |
-
-The ground uses **U10P10-STAB** elements. Quadratic interpolation allows pressure to rise between neighbouring drains even when both ends of a tetrahedron edge have zero excess pressure. The ten drains constrain 130 pressure nodes. A Brooks–Corey retention curve with an air-entry pressure of 1,000 kPa keeps the calculation on the saturated branch. This is a numerical setting.
-
-The first three days use 432 s increments (0.005 day). The last hold starts with 1,728 s and allows increments up to 4,320 s. The duration follows the last PLAXIS record.
-
-The water table is 1 m below grade. Ground and fill share nodes. The self-weight of each lift increases linearly over one day.
-
-The base is fixed in all directions. Each vertical side restrains normal displacement. Water pressure stays at its initial value at the original ground surface, the base and the far face. Ten ideal drains impose this same condition at x = 1, 3, …, 19 m and y = 1 m, between z = 0 and −6 m.
-
-PLAXIS allows water to drain through the embankment. The numgeo model uses a single-phase fill and fixes the pressure increment at the original ground surface. Above the water table, numgeo represents the dry unit weight of the top metre with a separate crust material.
-
-[Construction schedule](benchmarks/tutorial25-stages.svg) · [Download the replay](benchmarks/tutorial25.mp4)
