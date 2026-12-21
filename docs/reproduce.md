@@ -38,6 +38,15 @@ The final step lasts **371,792.194358 seconds**, calculated from the last time i
 
 [Compare both programs at the same 70 times](benchmarks/tutorial25-times.csv). The four phase ends are recorded in both programs. Intermediate numgeo values are linearly interpolated where needed.
 
-The ground uses U10P10-STAB to give the pressure field ten nodes per tetrahedron. The numgeo retention settings keep the ground saturated. The checker verifies this throughout each element at every saved state. PLAXIS uses *Ignore suction* with effective saturation equal to one. Its fill transmits water, while the numgeo example holds the original ground surface at zero excess pressure.
+Use a numgeo build with **U10P10-SAT-STAB**. Both displacement and water pressure are quadratic. The four ground materials use two phases, with no retention law. PLAXIS uses *Ignore suction* with effective saturation equal to one. Its fill transmits water, while the numgeo example holds the original ground surface at zero excess pressure.
 
 [Data dictionary, solver versions and source files](https://github.com/j-machacek/numgeo-soft-soil/tree/main/benchmarks)
+
+### Slower construction
+
+```sh
+python benchmarks/tutorial25.py runs/matched --case Matched --numgeo /path/to/numgeo
+python benchmarks/tutorial25.py runs/plain --case Plain --numgeo /path/to/numgeo
+```
+
+Both cases use a 30-day pause. Matched has ten drains. Plain uses the same mesh without prescribed drain pressures. The checker compares each printed settlement, toe movement and probe pressure with its corresponding history. It verifies all four phase times against the [PLAXIS records](benchmarks/tutorial25-stages.csv).

@@ -13,14 +13,16 @@ import numpy as np
 from evaluate import PUBLIC, check, check_road_times, plaxis_road, save
 
 
-def execute(executable, folder):
+def execute(executable, folder, case):
     binary = shutil.which(executable)
     if not binary:
         raise FileNotFoundError(executable)
     folder.mkdir(parents=True, exist_ok=False)
     with zipfile.ZipFile(PUBLIC/'tutorial25.zip') as archive:
-        for name in ('run.inp', 't25_road_embankment-mesh.inp', 'material-definitions.inp'):
-            (folder/name).write_bytes(archive.read(name))
+        prefix = '' if case == 'Fast' else case+'/'
+        for path in archive.namelist():
+            if path.endswith('.inp') and path.rpartition('/')[0] == prefix.rstrip('/'):
+                (folder/Path(path).name).write_bytes(archive.read(path))
     with (folder/'console.txt').open('wb') as stream:
         subprocess.run([str(Path(binary).resolve()), 'inp=run', 'out=run', 'ncpus=3'],
                        cwd=folder, stdout=stream, stderr=subprocess.STDOUT, check=True)
@@ -96,20 +98,50 @@ def section(mesh, excess, indices, destination):
     plt.close(fig)
 
 
-def extract(folder, viewer=None):
+def check_input(folder, case):
     deck = (folder/'run.inp').read_text().lower().replace(' ', '')
     check('*modelchange,add,position=deformed\nlift2' in deck, 'check placement of Lift2')
     check('*termination' not in deck, 'the final hold must run to the PLAXIS end time')
+    check(deck.count('drains,pw') == (0 if case == 'Plain' else 4), 'drain conditions')
+    model = 'road_embankment' if case == 'Fast' else case.lower()
+    mesh_text = (folder/f't25_{model}-mesh.inp').read_text().lower().replace(' ', '')
+    check('*element,type=u10p10-sat-stab' in mesh_text, 'quadratic pore pressure in the ground')
+    material = (folder/'material-definitions.inp').read_text().lower().replace(' ', '')
+    check(material.count('phases=2') == 4 and material.count('phases=1') == 1
+          and '*hydraulic' not in material, 'four saturated ground materials and dry fill')
+
+
+def check_slow_case(folder, case):
+    """Compare every printed state and each recorded phase end of the slower cases."""
+    with zipfile.ZipFile(PUBLIC/'tutorial25.zip') as archive:
+        reference = np.loadtxt(archive.open(case+'/history.csv'), delimiter=',', skiprows=1)
+        stages = np.genfromtxt(archive.open('reference/stage-comparison.csv'), names=True,
+                               encoding='utf-8', dtype=None, delimiter=',')
+    times = stages['plaxis_days'][stages['case'] == case.lower()]
+    check(len(times) == 4, 'four PLAXIS stages')
+    centre, toe, probe = [np.loadtxt(folder/'run-print-out'/name, skiprows=1) for name in
+                          ('CENTRE_node_30.dat', 'TOE_node_28.dat', 'PROBE_node_13.dat')]
+    check(np.array_equal(centre[:, 0], toe[:, 0]) and np.array_equal(centre[:, 0], probe[:, 0]),
+          'print times differ')
+    result = np.c_[(centre[:, 0]-1)/86400, -centre[:, 3], toe[:, 1], probe[:, 4]-20]
+    check(result.shape == reference.shape, 'number of printed states')
+    check((np.max(abs(result-reference), axis=0) <= [1.e-7, 5.e-5, 5.e-5, .005]).all(),
+          'check the three monitors against '+case+'/history.csv')
+    states = ET.parse(folder/'run-all-results.pvd').findall('.//DataSet')
+    days = np.array([(float(frame.attrib['timestep'])-1)/86400 for frame in states])
+    check(abs(days[-1]-times[-1]) < 1.e-8 and all(np.min(abs(days-t)) < 1.e-8 for t in times),
+          'phase ends differ from PLAXIS')
+    print(case, len(result), 'states checked. Final settlement', round(1000*result[-1, 1], 3), 'mm')
+
+
+def extract(folder, viewer=None):
     with zipfile.ZipFile(PUBLIC/'data.zip') as archive:
         plaxis = plaxis_road(archive.open('ref3d.csv'))
-    mesh_text = (folder/'t25_road_embankment-mesh.inp').read_text().lower().replace(' ', '')
-    check('*element,type=u10p10-stab' in mesh_text, 'quadratic pore pressure in the ground')
     frames = ET.parse(folder/'run-all-results.pvd').findall('.//DataSet')
     arrays = [np.loadtxt(next((folder/'run-print-out').glob(name+'_node_*.dat')), skiprows=1)
               for name in ('CENTRE', 'TOE', 'PROBE')]
     check(all(len(a) == len(frames) for a in arrays), 'output frequency must be one')
     rows = []
-    max_suction = 0.0
     # Keep the web replay small. Retain every construction milestone and the first
     # state of the second lift. The CSV and the verification use every increment.
     selected = sorted(set(range(0, 601, 10)) | {401} | set(np.linspace(601, len(frames)-1, 21).round().astype(int)))
@@ -127,13 +159,7 @@ def extract(folder, viewer=None):
         ground_nodes = np.unique(ground)
         x, y, z = xyz[ground_nodes].T
         pressure = mesh.point_data['Pore water pressure'].ravel()
-        # Bound quadratic pressure throughout each tetrahedron with its Bernstein
-        # coefficients. A midside coefficient equals 2 p_mid - (p_i + p_j)/2.
-        edges = np.array([[0, 1], [1, 2], [0, 2], [0, 3], [1, 3], [2, 3]])
-        mid = 2*pressure[ground[:, 4:]] - .5*pressure[ground[:, edges]].sum(axis=2)
-        minimum = min(pressure[ground_nodes].min(), mid.min())
-        check(np.isfinite(minimum) and minimum > -1000, 'ground left the saturated branch')
-        max_suction = max(max_suction, -minimum)
+        check(np.isfinite(pressure[ground_nodes]).all(), 'non-finite ground pressure')
         pw = pressure - 10*np.maximum(-1-xyz[:, 2], 0)
         drain = ((z >= -6.00001) & np.isclose(y, 1) & np.isclose(x % 2, 1) & (x <= 19.00001))
         check(len(ground_nodes) == 7240 and drain.sum() == 130 and np.max(abs(pw[ground_nodes[drain]])) < 1e-6,
@@ -175,7 +201,6 @@ def extract(folder, viewer=None):
                 row.extend([None, False])
         payload = json.dumps(history, allow_nan=False, separators=(',', ':'))
         (viewer/'tutorial25.js').write_bytes(('window.numgeoRoad='+payload+';\n').encode())
-    print('Upper bound on suction in the saved ground fields (kPa)', max_suction)
     print(len(rows), 'accepted states checked. Final settlement', round(values[-1, 1], 3), 'mm')
 
 
@@ -184,7 +209,14 @@ if __name__ == '__main__':
     parser.add_argument('directory', type=Path, help='new job folder, or an existing run to read')
     parser.add_argument('--numgeo', help='run the included Tutorial 25 deck with this numgeo executable')
     parser.add_argument('--viewer', type=Path, help='draw the pressure sections and write browser data here')
+    parser.add_argument('--case', choices=('Fast', 'Matched', 'Plain'), default='Fast')
     args = parser.parse_args()
+    if args.viewer and args.case != 'Fast':
+        parser.error('the web replay uses the Fast case')
     if args.numgeo:
-        execute(args.numgeo, args.directory)
-    extract(args.directory, args.viewer)
+        execute(args.numgeo, args.directory, args.case)
+    check_input(args.directory, args.case)
+    if args.case == 'Fast':
+        extract(args.directory, args.viewer)
+    else:
+        check_slow_case(args.directory, args.case)

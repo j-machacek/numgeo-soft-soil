@@ -15,7 +15,9 @@ Construction takes three days, with one day for each 2 m lift and a one-day paus
 | Clay | −3 to −6 | Soft Soil, λ∗ = 0.05, κ∗ = 0.01 |
 | Sand | −6 to −10 | Hardening Soil with Mohr–Coulomb shear |
 
-[Solver input](benchmarks/tutorial25.zip) · [692 numgeo states](benchmarks/tutorial25.csv) · [PLAXIS data](benchmarks/data.zip) · [Reproduction steps](reproduce.md#embankment)
+The ground uses **U10P10-SAT-STAB**, a saturated tetrahedron with displacement and water pressure at all ten nodes. Each drain constrains 13 pressure nodes. The fill is dry.
+
+[Three solver inputs](benchmarks/tutorial25.zip) · [692 numgeo states](benchmarks/tutorial25.csv) · [PLAXIS data](benchmarks/data.zip) · [Reproduction steps](reproduce.md#embankment)
 
 ## Comparison with PLAXIS 3D
 
@@ -42,6 +44,17 @@ The final excess pressure at C is 0.69 kPa in numgeo and 0.77 kPa in PLAXIS. The
 | **A** · Centre settlement | −uᶻ at the original ground surface (0, 0, 0), positive down |
 | **B** · Toe movement | uₓ at (20, 0, 0), positive outwards |
 | **C** · Probe pressure | Water pressure at (0.7, 0, −3) minus the initial 20 kPa. The closest PLAXIS point is at x ≈ 0.682 m. |
+
+## Effect of the drains
+
+For the slower schedule the first lift takes two days, followed by a 30-day pause and a one-day second lift. Both cases use the same mesh. The **Plain** calculation leaves the ten drain lines unconstrained.
+
+| Outward movement at the toe on day 33 | numgeo (mm) | PLAXIS 3D (mm) |
+|---|---:|---:|
+| Ten drains | 95.99 | 96.98 |
+| No drains | 176.83 | 149.58 |
+
+Day 33 is the end of filling in both cases. The later holds end on day 37.53694 with drains and day 56.66674 without drains, at the corresponding PLAXIS times. [All 12 phase ends](benchmarks/tutorial25-stages.csv) · [Paired histories](benchmarks/tutorial25-common.csv)
 
 ## Tutorial 25 in numgeo-FreeCAD
 

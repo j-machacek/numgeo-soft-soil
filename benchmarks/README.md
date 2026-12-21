@@ -33,13 +33,13 @@ Stress is in kPa, nodal positions and displacements in m, strain dimensionless. 
 
 ## Tutorial 25
 
-The U10P10-STAB ground elements carry displacement and pressure at ten nodes. This lets pressure vary between adjacent drains. The numgeo input uses a Brooks–Corey air-entry pressure of 1,000 kPa to keep the ground saturated. The checker bounds the suction throughout each quadratic tetrahedron at every saved state. The largest bound is below 0.004 kPa.
+The ground uses 3,957 saturated U10P10-SAT-STAB tetrahedra. Each of the ten nodes carries three displacement components and one water pressure. The ten drains constrain 130 pressure nodes. Use a numgeo executable that supports this element and activation on the deformed base.
 
-PLAXIS 3D Tutorial 06 assigns the USDA Clay class to peat and clay and enables *Ignore suction*. Effective saturation is 1 throughout the ground at each of the four phase ends. The 1,000 kPa setting belongs to numgeo. PLAXIS allows flow through the fill. The numgeo example fixes excess pressure at zero on the original ground surface and uses dry fill. At day 3 the largest absolute PLAXIS pressure increment on that surface is 0.235 kPa.
+PLAXIS 3D Tutorial 06 assigns the USDA Clay class to peat and clay and enables *Ignore suction*. Effective saturation is 1 throughout the ground at each of the four phase ends. PLAXIS allows flow through the fill. The numgeo example fixes excess pressure at zero on the original ground surface and uses dry fill. At day 3 the largest absolute PLAXIS pressure increment on that surface is 0.235 kPa.
 
 `tutorial25-times.csv` pairs each PLAXIS time with the numgeo response. The sample column identifies linear interpolation between recorded states. All four phase ends use recorded values in both programs. `tutorial25-toe.csv` gives outward movement along x = 20 m, y = 0 m at the same four phase ends. Both fields use quadratic tetrahedral shape functions at the original coordinates.
 
-The embankment replay, section and numgeo curve use the same 692-state calculation. The second lift follows the settled first lift through `*Model change, add, position=deformed`. The three input files, reference printouts and time history are in `docs/benchmarks/tutorial25.zip`.
+The embankment replay, section and numgeo curve use the same 692-state calculation. The second lift follows the settled first lift through `*Model change, add, position=deformed`. The three input decks, reference printouts and time histories are in `docs/benchmarks/tutorial25.zip`.
 
 The last of the 70 PLAXIS 3D records in `ref3d.csv` sets the common end time of 7.30315039766138 days. The two lifts and the pause take three days. The final numgeo step therefore runs for (7.30315039766138 − 3) × 86,400 = 371,792.194358 seconds. The last step runs to this time irrespective of pressure. The first three days use 432 s increments. The final hold starts with 1,728 s and allows up to 4,320 s per increment.
 
@@ -55,4 +55,8 @@ The first command after installation solves in a new directory. Omit `--numgeo` 
 
 ## Provenance
 
-The original numgeo documentation archive is `docs/benchmark/constitutive-models/assets/soft-soil-comparison.zip` in the numgeo manual, with SHA-256 `af38fc9a30e21da911b8c8f3535a52c20379f696898828d53dbf2af3f382552d`. It supplies the PLAXIS 2026.1 reference data. The road comparison uses only the drained construction sequence with one day per lift and a one-day pause. The new native output was calculated using the Windows CPU build of 20 December 2026, SHA-256 `7876eb47225c56d2fbb6bfb19ed1ea31f3fb9b6e51411cdc2d199b3b7170437c`. The linked CalculiX solver uses the Soft Soil UMAT in this repository. No new PLAXIS or Abaqus run is claimed.
+The original numgeo documentation archive is `docs/benchmark/constitutive-models/assets/soft-soil-comparison.zip` in the numgeo manual, with SHA-256 `af38fc9a30e21da911b8c8f3535a52c20379f696898828d53dbf2af3f382552d`. It supplies the PLAXIS 2026.1 reference data. The fast schedule is the basis of the plots and videos. The Matched and Plain input folders reproduce the slow cases with and without drains.
+
+All three embankment calculations used the 21 December 2026 Windows CPU build of numgeo with U10P10-SAT-STAB, SHA-256 `b409d37a0dc44b1b05b9814076b705438296de9230274b95b22d815e724485f3`. Earlier executables may lack this element. The other native results used the 20 December build, SHA-256 `7876eb47225c56d2fbb6bfb19ed1ea31f3fb9b6e51411cdc2d199b3b7170437c`. The linked CalculiX solver uses the Soft Soil UMAT in this repository.
+
+The `--case Matched` and `--case Plain` options check the two slower schedules. In `tutorial25-common.csv` the 252 rows give paired values at PLAXIS output times. The column `numgeo_sample` marks linear interpolation. All 12 phase ends in `tutorial25-stages.csv` use recorded states from both solvers. Stage displacements are in metres, with positive vertical displacement upwards. The paired history reports positive settlement in millimetres.

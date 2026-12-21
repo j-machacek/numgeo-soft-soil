@@ -216,9 +216,10 @@ def coupled(root, ng, out):
         check('*modelchange,add,position=deformed\nlift2' in deck, 'second lift placement')
         check(deck.count('432.0,86400.0,0.01,432.0') == 3, '432 s time steps through day 3')
         ground = archive.read('t25_road_embankment-mesh.inp').decode().lower().replace(' ', '')
-        check('*element,type=u10p10-stab' in ground, 'quadratic ground pressures')
+        check('*element,type=u10p10-sat-stab' in ground, 'quadratic ground pressures')
         material = archive.read('material-definitions.inp').decode().lower().replace(' ', '')
-        check(material.count('*hydraulic=brooks-corey,swr=0.0') == 4, 'saturated branch of retention law')
+        check(material.count('phases=2') == 4 and material.count('phases=1') == 1
+              and '*hydraulic' not in material, 'four saturated ground materials and dry fill')
         check('*termination' not in deck, 'use a fixed duration for the final hold')
         check(archive.read('reference/tutorial25.csv').splitlines() ==
               (PUBLIC/'tutorial25.csv').read_bytes().splitlines(), 'settlement history')
