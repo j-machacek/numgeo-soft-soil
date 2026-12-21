@@ -5,7 +5,7 @@ The small-strain `ABAQUS` interface in CalculiX translates its strain convention
 See the [seven direct comparisons with native numgeo](verification.md) for stress and cap histories at each increment. Five of these paths also have PLAXIS SoilTest data.
 
 <figure class="ng-system">
-<a href="benchmarks/solver-meshes.svg" title="Open the full drawing"><img src="benchmarks/solver-meshes.svg" alt="A 1 m cube modelled with two C3D8 elements in CalculiX and one U8-SOLID-3D brick in numgeo."></a>
+<a href="benchmarks/solver-meshes.svg" title="Open the full drawing"><img src="benchmarks/solver-meshes.svg" alt="A 1 m cube modelled with two C3D8 elements in CalculiX and one U8-SOLID-3D element in numgeo."></a>
 <figcaption>The examples use the mesh at left. Inspect the <a href="verification.html#drained-triaxial-compression">drained loading</a> and <a href="verification.html#isotropic-compression-and-unloading">unloading cycle</a> before running them.</figcaption>
 </figure>
 

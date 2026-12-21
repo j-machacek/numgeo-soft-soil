@@ -167,6 +167,6 @@
 <text x="601" y="552" text-anchor="middle" font-size="21" font-weight="700" fill="#2e2d43">Base fixed in all directions</text>
 <polyline points="47.00,624.00 109.00,624.00" fill="none" stroke="#00748a" stroke-width="5"/>
 <text x="130" y="632" text-anchor="start" font-size="22" font-weight="700" fill="#2e2d43">Water pressure held at its initial value</text>
-<text x="46" y="668" text-anchor="start" font-size="20" font-weight="400" fill="#57586b">The same hydraulic constraint applies to the drain lines in the two drained cases.</text>
+<text x="46" y="668" text-anchor="start" font-size="20" font-weight="400" fill="#57586b">The same hydraulic constraint applies to the ten drains throughout construction.</text>
 </g>
 </svg>

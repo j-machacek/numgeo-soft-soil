@@ -3,8 +3,8 @@
 The Windows batch runs two tests with the same initial isotropic pressure of 100 kPa. The triaxial job uses a single axisymmetric element. Both jobs await a licensed Abaqus run.
 
 <figure class="ng-system">
-<a href="benchmarks/abaqus-system.svg" title="Open the full drawing"><img src="benchmarks/abaqus-system.svg" alt="Abaqus isotropic compression and unloading of two C3D8 bricks beside the CAX4 triaxial specimen. Radius and height are both 1 m."></a>
-<figcaption>Left · 16 points in two stacked bricks. Right · 4 points in the radial section of the cylinder.</figcaption>
+<a href="benchmarks/abaqus-system.svg" title="Open the full drawing"><img src="benchmarks/abaqus-system.svg" alt="Abaqus isotropic compression and unloading of two C3D8 elements beside the CAX4 triaxial specimen. Radius and height are both 1 m."></a>
+<figcaption>Left · 16 points in two stacked elements. Right · 4 points in the radial section of the cylinder.</figcaption>
 </figure>
 
 ## Run both tests

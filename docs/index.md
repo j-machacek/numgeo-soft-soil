@@ -26,8 +26,8 @@ hide:
 <div class="ng-cards">
 <a href="validation.html"><img src="benchmarks/thumb-soiltest.svg" alt="Triaxial specimen under pressure"><span>PLAXIS SoilTest</span><strong>78 simulations</strong>Change the loading path and watch the specimen deform alongside the stress history.</a>
 <a href="consolidation.html"><img src="benchmarks/thumb-column.svg" alt="A loaded clay layer with surface drainage"><span>PLAXIS 2D</span><strong>Clay column</strong>Follow settlement at the surface and excess water pressure at the sealed base.</a>
-<a href="embankment.html"><img src="benchmarks/thumb-road.svg" alt="Two lifts and ten drains over peat and clay"><span>PLAXIS 3D</span><strong>Road embankment</strong>Compare construction with and without drains and see where the toe movements differ.</a>
-<a href="verification.html"><img src="benchmarks/thumb-solvers.svg" alt="Two stacked elements and one full brick"><span>CalculiX and numgeo</span><strong>7 UMAT tests</strong>Compare stress and cap pressure in the two finite-element meshes.</a>
+<a href="embankment.html"><img src="benchmarks/thumb-road.svg" alt="Two lifts and ten drains over peat and clay"><span>PLAXIS 3D</span><strong>Road embankment</strong>Place the second lift on the settled ground and follow the pressure and movement at three points.</a>
+<a href="verification.html"><img src="benchmarks/thumb-solvers.svg" alt="Two stacked elements and one full-integration element"><span>CalculiX and numgeo</span><strong>7 UMAT tests</strong>Compare stress and cap pressure in the two finite-element meshes.</a>
 </div>
 
 [Download the 16 setup drawings](benchmarks/systems.zip){ .md-button } [Check the result files](reproduce.md){ .md-button }
@@ -36,7 +36,7 @@ hide:
 
 The largest stress-component difference between **CalculiX and native numgeo** was **0.00703 kPa**. Across the 78 native numgeo comparisons with PLAXIS SoilTest, the largest scaled stress difference was **1.488%**.
 
-The two boundary-value problems test different aspects of the coupled response. At day 17.795, surface settlements in the column differ by **2.26 mm**. In the rapid embankment case the Tutorial 25 and PLAXIS centre settlements differ by **13 mm** at their respective stops. The horizontal movements at the toe differ by **40 mm**. See the [time histories and mesh comparison](embankment.md#tutorial-25-in-numgeo-freecad) before using the settlement result to judge lateral movement.
+The two boundary-value problems test different aspects of the coupled response. At day 17.795, surface settlements in the column differ by **2.26 mm**. The Tutorial 25 and PLAXIS centre settlements differ by **13 mm** at their respective stops. The horizontal movements at the toe differ by **40 mm**. See the [settlement and toe histories](embankment.md#comparison-with-plaxis-3d) before using the settlement result to judge lateral movement.
 
 ## Use the model
 
@@ -48,4 +48,4 @@ The UMAT updates effective stress in small strain. The host solver handles water
 
 The software, examples and documentation are provided “as is” without warranty. Independently verify all inputs and results before engineering use.
 
-[Jan Machaček](mailto:jan-machacek@outlook.com) · [numgeo](https://www.numgeo.de/) · [BSD 3-Clause license](https://github.com/j-machacek/numgeo-soft-soil/blob/main/LICENSE) · [Related Hardening Soil model](https://j-machacek.github.io/numgeo-hardening-soil-bricks/)
+[Jan Machaček](mailto:jan-machacek@outlook.com) · [numgeo](https://www.numgeo.de/) · [BSD 3-Clause license](https://github.com/j-machacek/numgeo-soft-soil/blob/main/LICENSE)

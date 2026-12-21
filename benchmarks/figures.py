@@ -1,7 +1,6 @@
 # Author: Jan Machacek, jan-machacek@outlook.com
 """Generate the public figures and Explorer data from the verified histories."""
 import json
-from pathlib import Path
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -154,27 +153,30 @@ def soilplots(out, lab):
 
 
 def boundaryplots(out, col, hold, roads):
-    tutorial = Path(__file__).resolve().parents[1]/'docs'/'benchmarks'/'tutorial25.csv'
-    tet = np.genfromtxt(tutorial, delimiter=',', names=True)
-    brick = roads['drained', NG]
-    plaxis = roads['drained', PX]
-    fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.4))
-    for ax, title, field, field3d, sign in [
-            (axes[0], 'A  ·  Centre settlement (mm)', 'centre_settlement_mm', 'centre_uz_m', -1),
-            (axes[1], 'B  ·  Toe movement (mm)', 'toe_outward_mm', 'toe_ux_m', 1)]:
+    fig, axes = plt.subplots(3, 1, figsize=(8.6, 8.4), sharex=True)
+    monitors = [('A  ·  Centre settlement', 'Settlement (mm)', range(0, 1001, 250)),
+                ('B  ·  Outward toe movement', 'Movement (mm)', range(0, 201, 50)),
+                ('C  ·  Excess pore pressure', 'Pressure (kPa)', range(0, 31, 10))]
+    for j, (label, ylabel, ticks) in enumerate(monitors, 1):
+        ax = axes[j-1]
         grid(ax, 4)
-        ax.set_ylabel(title)
-        ax.set_xlabel('Elapsed time (days)')
+        ax.set_title(label, loc='left', fontsize=11.5, pad=5)
+        ax.set_ylabel(ylabel)
+        ax.set_yticks(ticks)
+        ax.set_xlim(-.025, 7.5)
         ax.set_xticks(range(8))
-        ax.set_xlim(-.12, 7.55)
         for start in [0, 2]:
             ax.axvspan(start, start+1, color='#f8ede3')
-        ax.plot(tet['day'], tet[field], c=CLAY, lw=2.6, label='numgeo · Tutorial 25')
-        ax.plot(brick['days'], sign*1000*brick[field3d], c=WATER, ls='--', lw=2.3, label='numgeo · bricks')
-        trace(ax, PX, plaxis['days'], sign*1000*plaxis[field3d])
-        ax.lines[-1].set_markevery(sorted(set(range(0, len(plaxis), 3)) | {len(plaxis)-1}))
-    fig.legend(handles=axes[0].lines, loc='upper center', ncol=3, frameon=False, bbox_to_anchor=(.5, 1.01))
-    finish(fig, out, 'road-mesh-comparison', [], top=.85)
+        for name in (NG, PX):
+            h = roads[name]
+            trace(ax, name, h[:, 0], h[:, j])
+        # Include the phase endpoints even where automatic marker spacing would skip them.
+        times = roads[PX][:, 0]
+        marks = set(range(0, len(times), 3)) | {len(times)-1}
+        marks.update(np.flatnonzero(np.isin(times, [1, 2, 3])))
+        ax.lines[-1].set_markevery(sorted(marks))
+    axes[-1].set_xlabel('Elapsed time (days)')
+    finish(fig, out, 'tutorial25-plaxis', [NG, PX], top=.9, bottom=.08)
     fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.3))
     for j, ax in enumerate(axes):
         grid(ax)
@@ -194,20 +196,6 @@ def boundaryplots(out, col, hold, roads):
     ax.set_xticks([1, 2, 5, 10, 20, 50, 100], ['1','2','5','10','20','50','100'])
     ax.set(xlabel='Elapsed time (days)   ·   log scale', ylabel='Axial compression (%)')
     finish(fig, out, 'hold', [NG, PX, 'PLAXIS Creep'], top=.85)
-    for case in ('plain', 'drained', 'matched'):
-        fig, axes = plt.subplots(3, 1, figsize=(8.25, 7.7), sharex=True)
-        for j, label in enumerate(['Settlement (mm)', 'Toe motion (mm)', 'Excess (kPa)']):
-            ax = axes[j]
-            grid(ax, 3)
-            for x1, x2 in ([(0, 1), (2, 3)] if case=='drained' else [(0, 2), (32, 33)]):
-                ax.axvspan(x1, x2, color='#f8ede3')
-            for name in (NG, PX):
-                h = roads[case, name]
-                y = [-h['centre_uz_m']*1000, h['toe_ux_m']*1000, h['probe_kPa']][j]
-                trace(ax, name, h['days'], y, step=3)
-            ax.set_ylabel(label)
-        axes[-1].set_xlabel('Elapsed time (days)')
-        finish(fig, out, case, [NG, PX], top=.92, bottom=.08)
 
 
 def render(out, lab, pairs, col, hold, roads):

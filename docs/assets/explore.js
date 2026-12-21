@@ -8,7 +8,7 @@
     script.onload = ready;
     document.head.appendChild(script);
   };
-  if (byId('road')) load('states', () => {
+  if (byId('road')) load('tutorial25', () => {
     const rows = window.numgeoRoad;
     const field = byId('field'), state = byId('state'), play = byId('play');
     const stages = document.querySelector('.ng-stage');
@@ -19,14 +19,14 @@
       play.textContent = 'Play';
     }
     function draw(i) {
-      const [, day, s, toe, probe, peak] = rows[i];
-      const stage = i === 0 ? 'Initial' : i <= 19 ? 'First lift' : i <= 31 ? 'Pause' :
-                    i <= 55 ? 'Second lift' : 'Consolidation';
+      const [day, s, toe, probe, peak] = rows[i];
+      const stage = day === 0 ? 'Initial' : day <= 1 ? 'First lift' : day <= 2 ? 'Pause' :
+                    day <= 3 ? 'Second lift' : 'Consolidation';
       state.value = i;
       const title = 'Day ' + day.toFixed(3) + ' · ' + stage;
       byId('day').textContent = title;
       state.setAttribute('aria-valuetext', title);
-      field.src = 'benchmarks/states/' + i + '.webp';
+      field.src = 'benchmarks/tutorial25/' + i + '.webp';
       field.alt = 'numgeo section at ' + title + '. Maximum excess pressure ' + peak.toFixed(2) + ' kPa.';
       byId('settle').textContent = s.toFixed(1) + ' mm';
       byId('toe').textContent = toe.toFixed(1) + ' mm';

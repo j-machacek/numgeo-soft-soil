@@ -63,7 +63,7 @@ Close the drainage boundaries and maintain 100 kPa total lateral pressure. As th
 
 [![Undrained clay. Deviatoric stress, effective stress path and excess pore pressure for both solvers.](benchmarks/clay_cu.svg)](benchmarks/clay_cu.svg)
 
-The numgeo specimen uses one stabilised U8P8-SAT-3D brick with reduced integration, an initial void ratio of 1 and a water bulk modulus of 2.2 × 10⁶ kPa. Node 1 supplies the pressure. The PLAXIS pressure sign is reversed so a positive value indicates an increase.
+The numgeo specimen uses one stabilised U8P8-SAT-3D element with reduced integration, an initial void ratio of 1 and a water bulk modulus of 2.2 × 10⁶ kPa. Node 1 supplies the pressure. The PLAXIS pressure sign is reversed so a positive value indicates an increase.
 
 ## Overconsolidated material
 

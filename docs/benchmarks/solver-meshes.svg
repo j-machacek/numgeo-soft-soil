@@ -1,6 +1,6 @@
 <!-- Author: Jan Machacek -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="509" viewBox="0 0 1040 509" role="img" aria-labelledby="name description">
-<title id="name">Equivalent meshes for the solver comparison</title><desc id="description">Two stacked C3D8 elements compared with a single U8 solid brick under identical end displacements or tractions.</desc>
+<title id="name">Equivalent meshes for the solver comparison</title><desc id="description">Two stacked C3D8 elements compared with a single U8 solid element under identical end displacements or tractions.</desc>
 <g stroke-linecap="round" stroke-linejoin="round" font-family="Segoe UI, Arial, sans-serif">
 <rect x="0" y="0" width="1040" height="509" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.6"/>
 <text x="35" y="38" text-anchor="start" font-size="19" font-weight="700" fill="#a05023">CALCULIX   /   UMAT</text>

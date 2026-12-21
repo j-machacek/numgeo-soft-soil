@@ -1,0 +1,49 @@
+<!-- Author: Jan Machacek -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="378" viewBox="0 0 1040 378" role="img" aria-labelledby="name description">
+<title id="name">Two lifts and a one-day pause</title><desc id="description">A two-metre lift on day one and another on day three. The final hold ends at a maximum absolute excess pressure of 1 kPa or less.</desc>
+<g stroke-linecap="round" stroke-linejoin="round" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1040" height="378" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.6"/>
+<text x="34" y="39" text-anchor="start" font-size="19" font-weight="700" fill="#a05023">CONSTRUCTION AND CONSOLIDATION</text>
+<polyline points="169.00,99.00 169.00,273.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<text x="169" y="298" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">0</text>
+<polyline points="268.00,99.00 268.00,273.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<text x="268" y="298" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">1</text>
+<polyline points="367.00,99.00 367.00,273.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<text x="367" y="298" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">2</text>
+<polyline points="466.00,99.00 466.00,273.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<text x="466" y="298" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">3</text>
+<polyline points="565.00,99.00 565.00,273.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<text x="565" y="298" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">4</text>
+<polyline points="664.00,99.00 664.00,273.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<text x="664" y="298" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">5</text>
+<polyline points="763.00,99.00 763.00,273.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<text x="763" y="298" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">6</text>
+<polyline points="862.00,99.00 862.00,273.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<text x="862" y="298" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">7</text>
+<polyline points="961.00,99.00 961.00,273.00" fill="none" stroke="#d7d4ce" stroke-width="1.5"/>
+<text x="961" y="298" text-anchor="middle" font-size="20" font-weight="400" fill="#57586b">8</text>
+<text x="218.5" y="82" text-anchor="middle" font-size="21" font-weight="700" fill="#2e2d43">Lift 1</text>
+<text x="317.5" y="82" text-anchor="middle" font-size="21" font-weight="700" fill="#2e2d43">Pause</text>
+<text x="416.5" y="82" text-anchor="middle" font-size="21" font-weight="700" fill="#2e2d43">Lift 2</text>
+<text x="589.75" y="82" text-anchor="middle" font-size="21" font-weight="700" fill="#2e2d43">Consolidation</text>
+<text x="33" y="148" text-anchor="start" font-size="22" font-weight="700" fill="#2e2d43">numgeo</text>
+<rect x="169" y="123" width="99" height="36" rx="0" fill="#d2925b" stroke="#faf9f6" stroke-width="1.6"/>
+<rect x="268" y="123" width="99" height="36" rx="0" fill="#e0dcd6" stroke="#faf9f6" stroke-width="1.6"/>
+<rect x="367" y="123" width="99" height="36" rx="0" fill="#e7af7d" stroke="#faf9f6" stroke-width="1.6"/>
+<rect x="466" y="123" width="184.91591491699216" height="36" rx="0" fill="#d2e7e9" stroke="#faf9f6" stroke-width="1.6"/>
+<text x="218.5" y="148" text-anchor="middle" font-size="20" font-weight="700" fill="#2e2d43">2 m</text>
+<text x="416.5" y="148" text-anchor="middle" font-size="20" font-weight="700" fill="#2e2d43">2 m</text>
+<circle cx="650.9159149169922" cy="141" r="6" fill="#00748a" stroke="none" stroke-width="2"/>
+<text x="662.9159149169922" y="148" text-anchor="start" font-size="20" font-weight="700" fill="#00748a">4.868 d</text>
+<text x="33" y="234" text-anchor="start" font-size="22" font-weight="700" fill="#2e2d43">PLAXIS 3D</text>
+<rect x="169" y="209" width="99" height="36" rx="0" fill="#d2925b" stroke="#faf9f6" stroke-width="1.6"/>
+<rect x="268" y="209" width="99" height="36" rx="0" fill="#e0dcd6" stroke="#faf9f6" stroke-width="1.6"/>
+<rect x="367" y="209" width="99" height="36" rx="0" fill="#e7af7d" stroke="#faf9f6" stroke-width="1.6"/>
+<rect x="466" y="209" width="426.01188936847666" height="36" rx="0" fill="#d2e7e9" stroke="#faf9f6" stroke-width="1.6"/>
+<text x="218.5" y="234" text-anchor="middle" font-size="20" font-weight="700" fill="#2e2d43">2 m</text>
+<text x="416.5" y="234" text-anchor="middle" font-size="20" font-weight="700" fill="#2e2d43">2 m</text>
+<circle cx="892.0118893684767" cy="227" r="6" fill="#00748a" stroke="none" stroke-width="2"/>
+<text x="904.0118893684767" y="234" text-anchor="start" font-size="20" font-weight="700" fill="#00748a">7.303 d</text>
+<text x="565" y="342" text-anchor="middle" font-size="21" font-weight="400" fill="#2e2d43">Elapsed time (days)</text>
+</g>
+</svg>

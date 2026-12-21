@@ -193,49 +193,35 @@ def road_boundaries():
     f.center(601, 552, 'Base fixed in all directions', 21, INK, True)
     f.line(47, 624, 109, 624, WATER, 5)
     f.text(130, 632, 'Water pressure held at its initial value', 22, INK, True)
-    f.text(46, 668, 'The same hydraulic constraint applies to the drain lines in the two drained cases.', 20, MUTED)
+    f.text(46, 668, 'The same hydraulic constraint applies to the ten drains throughout construction.', 20, MUTED)
     f.save('road-boundaries')
 
 
 def schedule():
-    f = Diagram('Construction and consolidation schedules', 'Numbers on the left are days for lift one, '
-                'pause and lift two. The bars use elapsed days. Circle and diamond show the respective stops.', 517)
-    f.kicker(34, 40, 'Three schedules   /   structured mesh')
-    f.rect(37, 69, 25, 18, COPPER)
-    f.text(75, 86, 'Placing fill', 20)
-    f.rect(211, 69, 25, 18, '#e5c992')
-    f.text(248, 86, 'Pause', 20)
-    f.rect(349, 69, 25, 18, TINT)
-    f.text(386, 86, 'Final hold', 20)
-    f.circle(590, 79, 7, INK)
-    f.text(608, 86, 'numgeo stop', 20)
-    f.poly([(817,69),(826,78),(817,87),(808,78)], WHITE, WATER, 3)
-    f.text(836, 86, 'PLAXIS stop', 20)
-    X = lambda v: 267+v*12.1
-    for v in range(0,61,10):
-        f.line(X(v), 123, X(v), 425, DIV, 1.5)
-        f.center(X(v), 455, str(v), 20, MUTED)
+    f = Diagram('Two lifts and a one-day pause', 'A two-metre lift on day one and another on day three. '
+                'The final hold ends at a maximum absolute excess pressure of 1 kPa or less.', 378)
+    f.kicker(34, 39, 'Construction and consolidation')
+    with (OUT/'tutorial25.csv').open() as stream:
+        end = float(list(csv.DictReader(stream))[-1]['day'])
     with zipfile.ZipFile(OUT/'data.zip') as archive:
-        stream = archive.read('stage-comparison.csv').decode('utf-8').splitlines()
-        stops = {row['case']: row for row in csv.DictReader(stream) if row['phase']=='4'}
-    for j,(key,label,times) in enumerate([('drained','Rapid · drains',[1,1,1]), ('plain','No drains',[2,30,1]), ('matched','Matched · drains',[2,30,1])]):
-        y=165+104*j
-        f.text(35,y-3,label,23,INK,True)
-        f.text(35,y+25,' / '.join(map(str,times))+' days',20,MUTED)
-        t=0
-        for duration,color in zip(times,[COPPER,'#e5c992',COPPER]):
-            f.rect(X(t),y-13,duration*12.1,26,color)
-            t+=duration
-        g,p = [float(stops[key][prefix+'_days']) for prefix in ('numgeo','plaxis')]
-        f.rect(X(t),y-13,X(p)-X(t),26,TINT)
-        f.circle(X(g), y-12, 7, INK)
-        v=X(p)
-        f.poly([(v,y+2),(v+9,y+11),(v,y+20),(v-9,y+11)], WHITE, WATER, 3)
-        left=p<40
-        f.text(X(p)+24 if left else X(p)-8,y+7 if left else y-29,
-               f'{g:.2f} / {p:.2f} d',20,INK,True,'start' if left else 'end')
-    f.text(990,494,'Elapsed time (days)',21,MUTED,False,'end')
-    f.save('road-schedules')
+        rows = csv.DictReader(archive.read('ref3d.csv').decode('utf-8').splitlines())
+        reference = float(list(rows)[-1]['days'])
+    X = lambda day: 169 + 99*day
+    for v in range(9):
+        f.line(X(v), 99, X(v), 273, DIV, 1.5)
+        f.center(X(v), 298, str(v), 20, MUTED)
+    for j, name in enumerate(['Lift 1', 'Pause', 'Lift 2', 'Consolidation']):
+        f.center(X(j+.5 if j < 3 else 4.25), 82, name, 21, INK, True)
+    for name, y, day in [('numgeo', 141, end), ('PLAXIS 3D', 227, reference)]:
+        f.text(33, y+7, name, 22, INK, True)
+        for start, stop, color in [(0,1,FILL), (1,2,'#e0dcd6'), (2,3,UPPER), (3,day,TINT)]:
+            f.rect(X(start), y-18, X(stop)-X(start), 36, color, PAPER)
+        for start in [0,2]:
+            f.center(X(start+.5), y+7, '2 m', 20, INK, True)
+        f.circle(X(day), y, 6, WATER)
+        f.text(X(day)+12, y+7, f'{day:.3f} d', 20, WATER, True)
+    f.center(X(4), 342, 'Elapsed time (days)', 21, INK)
+    f.save('tutorial25-stages')
 
 
 def column():
@@ -305,7 +291,7 @@ def column():
 
 
 def hold():
-    f=Diagram('Drained oedometer hold', 'One brick with fixed transverse strains. Increase vertical '
+    f=Diagram('Drained oedometer hold', 'One element with fixed transverse strains. Increase vertical '
               'effective compression over one day. Observe the response on days 1, 10 and 100.', 455)
     f.kicker(34,40,'Drained hold   /   zero lateral strain')
     f.center(214,94,'100 → 120 kPa',26,COPPER,True)
@@ -364,7 +350,7 @@ def cube(f,x,y,layers=1,axis='z',dots=True,L=200,depth=64):
 
 def pair():
     f=Diagram('Equivalent meshes for the solver comparison', 'Two stacked C3D8 elements compared with a '
-              'single U8 solid brick under identical end displacements or tractions.', 509)
+              'single U8 solid element under identical end displacements or tractions.', 509)
     f.kicker(35,38,'CalculiX   /   UMAT')
     f.kicker(556,38,'Native numgeo')
     f.text(35,82,'2 × C3D8',30,INK,True)
@@ -412,12 +398,12 @@ def control(tests=True):
     if tests:
         f.text(545,100,'Drained  ·  CD',29,INK,True)
         f.text(545,140,'Lateral effective stress stays at 100 kPa.',22)
-        f.text(545,177,'One solid brick  ·  eight points',21,MUTED)
+        f.text(545,177,'One solid element  ·  eight points',21,MUTED)
         f.line(547,213,995,213,DIV)
         f.text(545,266,'Undrained  ·  CU',29,INK,True)
         f.text(545,306,'Lateral total stress stays at 100 kPa.',22)
         f.text(545,343,'Water cannot leave the specimen.',22)
-        f.text(545,380,'One coupled brick  ·  one point',21,MUTED)
+        f.text(545,380,'One coupled element  ·  one point',21,MUTED)
         f.rect(542,415,456,81,TINT,r=6)
         f.text(562,448,'Track excess pressure at node 1',22,WATER,True)
         f.text(562,477,'and effective stress in the element.',21)
@@ -607,7 +593,7 @@ def thumbnails():
 
 
 def abaqus():
-    f = Diagram('Two Abaqus/Standard test decks', 'Isotropic cycle in two bricks, and triaxial '
+    f = Diagram('Two Abaqus/Standard test decks', 'Isotropic cycle in two elements, and triaxial '
                 'compression of a single axisymmetric element with a pressure on its outer face.', 565)
     f.kicker(34,39,'Isotropic cycle   /   2 × C3D8')
     f.kicker(550,39,'Triaxial   /   1 × CAX4')
@@ -650,7 +636,7 @@ def abaqus():
 
 def downloads():
     names = ['soiltest-system','loading-modes','column-system','hold-system',
-             'road-section','road-boundaries','road-schedules','solver-meshes',
+             'road-section','road-boundaries','tutorial25-stages','solver-meshes',
              'triaxial-system','cycle-system','clay_oed-system','clay_dss-system',
              'clay_mixed-system','peat_iso-system','independent_dss-system','abaqus-system']
     with zipfile.ZipFile(OUT/'systems.zip', 'w', compression=zipfile.ZIP_DEFLATED) as z:
@@ -662,7 +648,7 @@ def downloads():
             'Soft Soil in numgeo  |  Jan Machaček\n\n'
             '01–02  PLAXIS SoilTest specimen and loading modes\n'
             '03–04  2D coupled column and separate drained hold\n'
-            '05–07  3D embankment, drains and schedules\n'
+            '05–07  3D embankment, drains and construction stages\n'
             '08–10  CalculiX UMAT and native numgeo specimens\n'
             '11–15  Three-solver comparisons\n'
             '16     Abaqus/Standard input decks\n\n'

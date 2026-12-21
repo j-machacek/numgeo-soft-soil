@@ -200,23 +200,32 @@ def coupled(root, ng, out):
         check(np.allclose(t[399::400], [1, 10, 100]), model)
         change = y[-1] - y[799]
         check(.47 < change < .49 if model == 'SSC' else abs(change) < 1e-6, model)
-    roads = {}
-    for f, engine in [('histories', 'numgeo'), ('ref3d', 'PLAXIS')]:
-        h = np.genfromtxt(root/(f+'.csv'), names=True, delimiter=',', dtype=None, encoding='utf-8')
-        for case in ('plain', 'drained', 'matched'):
-            roads[case, engine] = h[h['case'] == case]
-    ends = list(csv.DictReader((root/'stage-comparison.csv').open()))
-    check(len(ends) == 12, 'road stops')
-    for row in ends:
-        for engine in ('numgeo', 'PLAXIS'):
-            h = roads[row['case'], engine]
-            last = h[h['phase'] == int(row['phase'])][-1]
-            for label in ['days', 'centre_uz_m', 'toe_ux_m', 'probe_kPa']:
-                check(np.isclose(last[label], float(row[engine.lower()+'_'+label])), label)
-            if row['phase'] == '4':
-                check(abs(float(row[engine.lower()+'_peak_kPa'])) <= 1., 'road stop')
-    save(out/'road.csv', ends)
-    return col, hold, roads
+    # Tutorial 25 uses the deformed surface of the first lift when adding Lift2.
+    with zipfile.ZipFile(PUBLIC/'tutorial25.zip') as archive:
+        deck = archive.read('run.inp').decode().lower().replace(' ', '').replace('\r', '')
+        check('*modelchange,add,position=deformed\nlift2' in deck, 'second lift placement')
+        check(archive.read('reference/tutorial25.csv').splitlines() ==
+              (PUBLIC/'tutorial25.csv').read_bytes().splitlines(), 'settlement history')
+        native = np.loadtxt(PUBLIC/'tutorial25.csv', delimiter=',', skiprows=1)
+        check(native.shape == (73, 5), 'Tutorial 25 states')
+        for path, column, scale, offset, target in [
+                ('CENTRE_node_30.dat', 3, -1000, 0, 1),
+                ('TOE_node_28.dat', 1, 1000, 0, 2),
+                ('PROBE_node_13.dat', 4, 1, -20, 3)]:
+            data = np.loadtxt(archive.open('reference/'+path), skiprows=1)
+            check(np.allclose((data[:, 0]-1)/86400, native[:, 0]), path)
+            check(np.allclose(data[:, column]*scale+offset, native[:, target],
+                              atol=.006 if target < 3 else .0001), path)
+    ref = np.genfromtxt(root/'ref3d.csv', names=True, delimiter=',', dtype=None, encoding='utf-8')
+    check(len(ref) == 70 and (ref['case'] == 'drained').all(), 'PLAXIS 3D history')
+    plaxis = np.c_[ref['days'], -1000*ref['centre_uz_m'], 1000*ref['toe_ux_m'],
+                   ref['probe_kPa'], ref['peak_kPa']]
+    for name, response in [('numgeo', native), ('PLAXIS', plaxis)]:
+        check(np.isfinite(response).all() and (np.diff(response[:, 0]) > 0).all(), name)
+        check(all(np.isclose(response[:, 0], d).any() for d in (1, 2, 3)), name+' construction stages')
+        check(response[-2, 4] > 1 >= response[-1, 4], name+' pressure stop')
+        print(name, 'embankment stop in days, settlement and toe in mm', response[-1, :3])
+    return col, hold, {'numgeo': native, 'PLAXIS': plaxis}
 
 
 def main():

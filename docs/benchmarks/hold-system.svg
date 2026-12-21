@@ -1,6 +1,6 @@
 <!-- Author: Jan Machacek -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="455" viewBox="0 0 1040 455" role="img" aria-labelledby="name description">
-<title id="name">Drained oedometer hold</title><desc id="description">One brick with fixed transverse strains. Increase vertical effective compression over one day. Observe the response on days 1, 10 and 100.</desc>
+<title id="name">Drained oedometer hold</title><desc id="description">One element with fixed transverse strains. Increase vertical effective compression over one day. Observe the response on days 1, 10 and 100.</desc>
 <g stroke-linecap="round" stroke-linejoin="round" font-family="Segoe UI, Arial, sans-serif">
 <rect x="0" y="0" width="1040" height="455" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.6"/>
 <text x="34" y="40" text-anchor="start" font-size="19" font-weight="700" fill="#a05023">DRAINED HOLD   /   ZERO LATERAL STRAIN</text>

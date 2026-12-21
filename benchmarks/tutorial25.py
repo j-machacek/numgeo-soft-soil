@@ -1,0 +1,163 @@
+# Author: Jan Machacek, jan-machacek@outlook.com
+"""Run Tutorial 25 or check an existing calculation and draw the accepted states."""
+import argparse
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import xml.etree.ElementTree as ET
+import zipfile
+
+import meshio
+import numpy as np
+from evaluate import PUBLIC, check, save
+
+
+def execute(executable, folder):
+    binary = shutil.which(executable)
+    if not binary:
+        raise FileNotFoundError(executable)
+    folder.mkdir(parents=True, exist_ok=False)
+    with zipfile.ZipFile(PUBLIC/'tutorial25.zip') as archive:
+        for name in ('run.inp', 't25_road_embankment-mesh.inp', 'material-definitions.inp'):
+            (folder/name).write_bytes(archive.read(name))
+    with (folder/'console.txt').open('wb') as stream:
+        subprocess.run([str(Path(binary).resolve()), 'inp=run', 'out=run', 'ncpus=3'],
+                       cwd=folder, stdout=stream, stderr=subprocess.STDOUT, check=True)
+
+
+def section(mesh, excess, indices, destination):
+    """Render the y=0 surface at true scale. The ten drains are projected from y=1 m."""
+    import matplotlib
+    matplotlib.use('Agg')
+    from matplotlib import pyplot as plt
+    from matplotlib.colors import LinearSegmentedColormap, Normalize
+    from matplotlib.collections import LineCollection, PolyCollection
+    from matplotlib.cm import ScalarMappable
+
+    xyz = mesh.points
+    moved = xyz + mesh.point_data['Displacement']
+    plane = moved[:, [0, 2]]
+    # Each quadratic tetrahedron has at most one triangular face on y=0.
+    local = np.array([[0,1,2,4,5,6], [0,1,3,4,8,7], [1,2,3,5,9,8], [2,0,3,6,7,9]])
+    faces = mesh.cells_dict['tetra10'][:, local].reshape(-1, 6)
+    faces = faces[(abs(xyz[faces, 1]) < 1e-7).all(axis=1) & (xyz[faces, 0].min(axis=1) < 29)]
+    z = xyz[faces[:, :3], 2].mean(axis=1)
+    ground = faces[z < 0]
+    # Pressure is linear in the corner values. Geometry uses all six displaced nodes.
+    corners = excess[ground[:, :3]]
+    pressure = np.zeros(len(xyz))
+    pressure[ground] = np.c_[corners, (corners + np.roll(corners, -1, axis=1))/2]
+    tri = ground[:, [[0,3,5], [1,4,3], [2,5,4], [3,4,5]]].reshape(-1, 3)
+    cm = LinearSegmentedColormap.from_list('pressure', [
+        '#162d55', '#165789', '#178f9e', '#55bea8', '#c4de89', '#fce560'])
+    norm = Normalize(0, 28, clip=True)
+    fig, ax = plt.subplots(figsize=(12, 7.6), dpi=110)
+    fig.patch.set_facecolor('#faf9f6')
+    ax.set_facecolor('#faf9f6')
+    ax.set_position([.065, .20, .92, .76])
+    ax.set_aspect('equal')
+    ax.set_xlim(0, 28)
+    ax.set_ylim(-10, 4.65)
+    ax.tripcolor(*plane.T, tri, pressure, shading='gouraud', cmap=cm, norm=norm)
+    edge = [0,3,1,4,2,5,0]
+    for mask, color in [(z > 0, '#ce884d'), (z > 2, '#e3a469')]:
+        if mask.any():
+            ax.add_collection(PolyCollection(plane[faces[mask][:, edge]], facecolors=color,
+                                             edgecolors=color, linewidths=.6))
+    ax.add_collection(LineCollection(plane[faces[:, edge]], colors='#182038', alpha=.28, linewidths=.55))
+    for j in range(1, 21, 2):
+        drain = np.flatnonzero(np.isclose(xyz[:, 0], j) & np.isclose(xyz[:, 1], 1)
+                              & (xyz[:, 2] >= -6.00001) & (xyz[:, 2] <= .00001))
+        drain = drain[np.argsort(xyz[drain, 2])]
+        ax.plot(*plane[drain].T, lw=2.5, color='#163443', alpha=.7)
+        ax.plot(*plane[drain].T, lw=1.3, color='white')
+    for letter, idx, offset in zip('ABC', indices, [(29,15), (16,20), (31,-10)]):
+        pos = plane[idx]
+        ax.plot(*pos, 'o', ms=6, mfc='white', mec='#262837', zorder=5, clip_on=False)
+        ax.annotate(letter, pos, xytext=offset, textcoords='offset points', ha='center',
+                    va='center', color='#272a3b', fontsize=12, weight='bold',
+                    bbox=dict(boxstyle='circle,pad=.23', fc='white', ec='#30364c'),
+                    arrowprops=dict(arrowstyle='-', color='white', lw=1.7))
+    ax.set_xticks(np.arange(0, 29, 4))
+    ax.set_yticks([-10, -6, -3, 0, 2, 4])
+    ax.tick_params(length=0, pad=6, labelsize=12, colors='#464960')
+    ax.set_ylabel('Elevation (m)', color='#303448', fontsize=13)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    ax.text(27.5, 3.2, 'Displacement ×1', ha='right', color='#555b71', fontsize=13)
+    ax.text(27.5, 2.0, '10 drains projected from y = 1 m', ha='right', color='#555b71', fontsize=12)
+    ax.set_xlabel('Distance from centreline (m)', color='#303448', fontsize=13, labelpad=6)
+    cax = fig.add_axes([.375, .077, .57, .025])
+    cb = fig.colorbar(ScalarMappable(norm=norm, cmap=cm), cax=cax,
+                      orientation='horizontal', ticks=range(0, 29, 4))
+    cb.outline.set_visible(False)
+    cb.ax.tick_params(length=0, pad=5, labelsize=12, colors='#464960')
+    fig.text(.056, .079, 'Excess pore pressure (kPa)', color='#303448', fontsize=13, weight='bold')
+    fig.savefig(destination, pil_kwargs={'quality': 92, 'method': 5})
+    plt.close(fig)
+
+
+def extract(folder, viewer=None):
+    deck = (folder/'run.inp').read_text().lower().replace(' ', '')
+    check('*modelchange,add,position=deformed\nlift2' in deck, 'check placement of Lift2')
+    check('Termination PEX: GROUND' in (folder/'run.log').read_text(errors='replace'),
+          'missing pressure termination')
+    frames = ET.parse(folder/'run-all-results.pvd').findall('.//DataSet')
+    arrays = [np.loadtxt(next((folder/'run-print-out').glob(name+'_node_*.dat')), skiprows=1)
+              for name in ('CENTRE', 'TOE', 'PROBE')]
+    check(all(len(a) == len(frames) for a in arrays), 'output frequency must be one')
+    rows = []
+    if viewer:
+        (viewer/'tutorial25').mkdir(parents=True, exist_ok=True)
+    for i, frame in enumerate(frames):
+        vtm = folder/frame.attrib['file']
+        mesh = meshio.read(vtm.with_name(ET.parse(vtm).find('.//DataSet').attrib['file']))
+        labels = mesh.point_data['NodeLabel'].astype(int).ravel()
+        index = {label: n for n, label in enumerate(labels)}
+        a, b, c = [index[label] for label in (30, 28, 13)]
+        cells = mesh.cells_dict['tetra10'][:, :4]
+        xyz = mesh.points
+        corners = np.unique(cells[xyz[cells, 2].max(axis=1) <= 1e-7])
+        x, y, z = xyz[corners].T
+        pw = mesh.point_data['Pore water pressure'].ravel() - 10*np.maximum(-1-xyz[:, 2], 0)
+        drain = ((z >= -6.00001) & np.isclose(y, 1) & np.isclose(x % 2, 1) & (x <= 19.00001))
+        check(len(corners) == 1166 and drain.sum() == 70 and np.max(abs(pw[corners[drain]])) < 1e-6,
+              'drain or pressure node count')
+        t = float(frame.attrib['timestep'])
+        day = (t-1)/86400
+        u = mesh.point_data['Displacement']
+        check(all(np.isclose(arr[i, 0], t) for arr in arrays), 'field and print times')
+        check(np.allclose([u[a, 2], u[b, 0], pw[c]],
+                          [arrays[0][i, 3], arrays[1][i, 1], arrays[2][i, -1]-20],
+                          rtol=1e-5, atol=6e-5), 'field and print monitors')
+        check(len(cells) == (3957 if day == 0 else 4224 if day <= 2 else 4374), 'lift activation')
+        if day > 2:
+            thickness = (xyz+u)[index[38], 2] - (xyz+u)[index[34], 2]
+            check(abs(thickness-2) < .02, 'second lift thickness at the centreline')
+        rows.append(dict(day=day, centre_settlement_mm=-1000*u[a, 2], toe_outward_mm=1000*u[b, 0],
+                         probe_excess_kPa=pw[c], peak_abs_excess_kPa=np.max(abs(pw[corners]))))
+        if viewer:
+            section(mesh, pw, (a, b, c), viewer/'tutorial25'/f'{i}.webp')
+    saved = np.loadtxt(PUBLIC/'tutorial25.csv', delimiter=',', skiprows=1)
+    values = np.array([list(r.values()) for r in rows])
+    check(values.shape == saved.shape, 'unexpected sequence of accepted states')
+    check(values[-2, 4] > 1 >= values[-1, 4], 'pressure stop')
+    check((np.max(abs(values-saved), axis=0) <= [.0001, .05, .05, .005, .005]).all(),
+          'check results against tutorial25.csv')
+    save(folder/'tutorial25.csv', rows)
+    if viewer:
+        payload = json.dumps(values.round(8).tolist(), allow_nan=False, separators=(',', ':'))
+        (viewer/'tutorial25.js').write_bytes(('window.numgeoRoad='+payload+';\n').encode())
+    print(len(rows), 'accepted states checked. Final settlement', round(values[-1, 1], 3), 'mm')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('directory', type=Path, help='new job folder, or an existing run to read')
+    parser.add_argument('--numgeo', help='run the included Tutorial 25 deck with this numgeo executable')
+    parser.add_argument('--viewer', type=Path, help='draw the pressure sections and write browser data here')
+    args = parser.parse_args()
+    if args.numgeo:
+        execute(args.numgeo, args.directory)
+    extract(args.directory, args.viewer)

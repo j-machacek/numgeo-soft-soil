@@ -69,12 +69,12 @@
 <text x="226" y="335" text-anchor="middle" font-size="19" font-weight="400" fill="#2e2d43">initial pressure</text>
 <text x="545" y="100" text-anchor="start" font-size="29" font-weight="700" fill="#2e2d43">Drained  ·  CD</text>
 <text x="545" y="140" text-anchor="start" font-size="22" font-weight="400" fill="#2e2d43">Lateral effective stress stays at 100 kPa.</text>
-<text x="545" y="177" text-anchor="start" font-size="21" font-weight="400" fill="#57586b">One solid brick  ·  eight points</text>
+<text x="545" y="177" text-anchor="start" font-size="21" font-weight="400" fill="#57586b">One solid element  ·  eight points</text>
 <polyline points="547.00,213.00 995.00,213.00" fill="none" stroke="#d7d4ce" stroke-width="2"/>
 <text x="545" y="266" text-anchor="start" font-size="29" font-weight="700" fill="#2e2d43">Undrained  ·  CU</text>
 <text x="545" y="306" text-anchor="start" font-size="22" font-weight="400" fill="#2e2d43">Lateral total stress stays at 100 kPa.</text>
 <text x="545" y="343" text-anchor="start" font-size="22" font-weight="400" fill="#2e2d43">Water cannot leave the specimen.</text>
-<text x="545" y="380" text-anchor="start" font-size="21" font-weight="400" fill="#57586b">One coupled brick  ·  one point</text>
+<text x="545" y="380" text-anchor="start" font-size="21" font-weight="400" fill="#57586b">One coupled element  ·  one point</text>
 <rect x="542" y="415" width="456" height="81" rx="6" fill="#d2e7e9" stroke="none" stroke-width="1.6"/>
 <text x="562" y="448" text-anchor="start" font-size="22" font-weight="700" fill="#00748a">Track excess pressure at node 1</text>
 <text x="562" y="477" text-anchor="start" font-size="21" font-weight="400" fill="#2e2d43">and effective stress in the element.</text>
